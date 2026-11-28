@@ -1,14 +1,17 @@
 # Publiceert de site op GitHub Pages en bouwt bij elke push de RSS-feed
 # (feed.xml) op uit de git-geschiedenis van cafes.json.
+# Wordt ook aangeroepen door volgende-halte.yml na een aanpassing door de bot,
+# want een push van de bot start deze workflow niet vanzelf.
 name: Site publiceren
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,7 +25,20 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: main # altijd de laatste versie, ook na een commit van de bot
           fetch-depth: 0 # volledige geschiedenis nodig voor de feed
+
+      # Staat er een nieuw café in cafes.json, dan komt het ook in de
+      # keuzelijst van het issueformulier "Volgende halte".
+      - name: Issueformulier bijwerken
+        run: |
+          node scripts/next-visit.mjs template
+          if ! git diff --quiet -- .github/ISSUE_TEMPLATE; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Keuzelijst volgende halte bijgewerkt" -- .github/ISSUE_TEMPLATE
+            git push origin HEAD:main
+          fi
 
       - name: RSS-feed opbouwen
         run: node scripts/build-feed.mjs

@@ -44,7 +44,7 @@
       rel="stylesheet"
     />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=1.18.0" />
+    <link rel="stylesheet" href="styles.css?v=1.19.0" />
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
@@ -126,10 +126,50 @@
         <div
           class="relative border-l-2 border-slate-800 ml-3 pl-6 space-y-10 py-4"
         >
-          <!-- v1.18.0 -->
+          <!-- v1.19.0 -->
           <div class="relative">
             <span
               class="absolute -left-[31px] top-1.5 bg-amber-500 text-dark-900 rounded-full p-1 border-4 border-dark-950"
+            >
+              <i data-lucide="git-commit" class="w-3 h-3"></i>
+            </span>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-white font-extrabold text-lg"
+                >Versie 1.19.0</span
+              >
+              <span
+                class="text-xs bg-slate-900 border border-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono"
+                >28/11/2026</span
+              >
+            </div>
+            <p class="text-slate-300 text-sm font-semibold mb-2">
+              Volgende halte instellen via GitHub
+            </p>
+            <ul
+              class="list-disc list-inside text-slate-400 text-xs space-y-1 pl-1"
+            >
+              <li>
+                <strong>Issueformulier</strong>: De volgende halte stel je in
+                door een issue "Volgende halte" te openen en het café te
+                kiezen. De site, de banner en de RSS-feed worden automatisch
+                bijgewerkt, en het issue wordt gesloten met een bevestiging.
+              </li>
+              <li>
+                <strong>Afgelast</strong>: Gaat een bezoek niet door, dan kies
+                je "Geen volgende halte" en verdwijnt de banner.
+              </li>
+              <li>
+                <strong>Veilig</strong>: Enkel wie schrijfrechten heeft op de
+                repository kan de halte aanpassen. De keuzelijst volgt
+                vanzelf de cafés in <code>cafes.json</code>.
+              </li>
+            </ul>
+          </div>
+
+          <!-- v1.18.0 -->
+          <div class="relative">
+            <span
+              class="absolute -left-[31px] top-1.5 bg-slate-800 text-slate-400 rounded-full p-1 border-4 border-dark-950"
             >
               <i data-lucide="git-commit" class="w-3 h-3"></i>
             </span>
@@ -791,7 +831,7 @@
           <span
             class="text-[10px] bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-slate-400 font-mono"
           >
-            v1.18.0
+            v1.19.0
           </span>
           <a href="rss.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Volg ons via RSS"><i data-lucide="rss" class="w-3 h-3"></i>RSS</a>
         </div>

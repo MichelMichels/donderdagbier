@@ -1,0 +1,50 @@
+# Dit bestand wordt gegenereerd door scripts/next-visit.mjs. Pas het niet met de hand aan.
+name: Volgende halte
+description: Duid het café aan waar we volgende donderdag naartoe gaan.
+title: "Volgende halte"
+labels: ["volgende-halte"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kies het café en klik op **Submit new issue**. De site, de banner en de RSS-feed worden binnen enkele minuten bijgewerkt. Je krijgt een reactie in dit issue zodra het gebeurd is.
+
+        Gaat het bezoek niet door? Kies dan "Geen volgende halte (bezoek afgelast)".
+  - type: dropdown
+    id: cafe
+    attributes:
+      label: Café
+      description: Enkel cafés die we nog niet bezocht hebben.
+      options:
+        - "Geen volgende halte (bezoek afgelast)"
+        - "Arrivée (Waregem)"
+        - "Bowling (Waregem)"
+        - "Bridge (Waregem)"
+        - "Casa El Vid (Waregem)"
+        - "Cottage (Waregem)"
+        - "Cultuurcafé (Waregem)"
+        - "De Gilde (Waregem)"
+        - "Den Dries (Waregem)"
+        - "Den Hemel (Waregem)"
+        - "De Toekomst (Waregem)"
+        - "Enigma bar (Waregem)"
+        - "Geestige Put (Waregem)"
+        - "Halve maan (Waregem)"
+        - "Hermanos (Waregem)"
+        - "Jackie O (Waregem)"
+        - "Jootn's Corner (Waregem)"
+        - "Klauwaert (Waregem)"
+        - "Mes Amis (Waregem)"
+        - "Neerhof (Waregem)"
+        - "Peirdeke (Waregem)"
+        - "'t Brouwerijtje (Waregem)"
+        - "Tennis WGTC (Waregem)"
+        - "Ter Leie (Waregem)"
+        - "'t Fonteintje (Waregem)"
+        - "'t Gaverhopke (Waregem)"
+        - "'t Gaverke (Waregem)"
+        - "'t Labierint (Waregem)"
+        - "'t Leeuwke (Waregem)"
+        - "Tuin MM (zomer) (Waregem)"
+    validations:
+      required: true

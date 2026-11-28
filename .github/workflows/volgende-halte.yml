@@ -1,0 +1,101 @@
+# Verwerkt een issue "Volgende halte": past cafes.json aan, publiceert de site
+# en sluit het issue met een reactie.
+name: Volgende halte instellen
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: volgende-halte
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: contains(github.event.issue.labels.*.name, 'volgende-halte')
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.apply.outputs.changed }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      # Alleen mensen met schrijfrechten op de repo mogen de halte aanpassen.
+      - name: Rechten controleren
+        env:
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$AUTHOR/permission" --jq .permission || echo none)
+          if [ "$permission" != "admin" ] && [ "$permission" != "maintain" ] && [ "$permission" != "write" ]; then
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "not planned" \
+              --comment "Sorry, enkel de beheerders van donderdagbier.be kunnen de volgende halte aanpassen."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Volgende halte aanpassen
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          if ! result=$(node scripts/next-visit.mjs apply); then
+            message=$(echo "$result" | jq -r .message)
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "not planned" \
+              --comment "Dat lukte niet: $message Probeer het opnieuw met een nieuw issue."
+            exit 1
+          fi
+          status=$(echo "$result" | jq -r .status)
+          message=$(echo "$result" | jq -r .message)
+          if [ "$status" = "changed" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "$message (#$ISSUE)" -- cafes.json
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --comment "$message Er is niets aangepast."
+          fi
+          echo "$message" > message.txt
+
+      - uses: actions/upload-artifact@v4
+        if: steps.apply.outputs.changed == 'true'
+        with:
+          name: message
+          path: message.txt
+
+  publish:
+    needs: apply
+    if: needs.apply.outputs.changed == 'true'
+    uses: ./.github/workflows/pages.yml
+
+  report:
+    needs: [apply, publish]
+    if: always() && needs.apply.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: message
+
+      - name: Issue afsluiten
+        run: |
+          message=$(cat message.txt)
+          if [ "${{ needs.publish.result }}" = "success" ]; then
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" \
+              --comment "Gedaan. $message De site en de RSS-feed zijn bijgewerkt: https://donderdagbier.be"
+          else
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" \
+              --body "$message De aanpassing staat in cafes.json, maar het publiceren van de site is mislukt. Bekijk de Actions-tab."
+          fi
