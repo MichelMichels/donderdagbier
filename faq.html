@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ | Donderdagbier.be</title>
+    <meta name="description" content="Veelgestelde vragen over donderdagbier.be: de jury, de scores, NVT-cafés en de RSS-feed." />
+    <link rel="alternate" type="application/rss+xml" title="donderdagbier.be" href="https://donderdagbier.be/feed.xml" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              amber: {
+                50: "#fdf8ee",
+                100: "#fbf0d5",
+                400: "#fbbf24",
+                500: "#f59e0b",
+                600: "#d97706",
+                900: "#78350f",
+              },
+              dark: {
+                950: "#090d16",
+                900: "#0f172a",
+                800: "#1e293b",
+                700: "#334155",
+              },
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=1.20.0" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body
+    class="bg-dark-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-dark-900"
+  >
+    <header
+      class="border-b border-slate-800/80 bg-dark-950/90 backdrop-blur sticky top-0 z-50"
+    >
+      <div
+        class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center gap-2">
+          <span class="p-2 bg-amber-500 rounded-xl text-dark-900">
+            <i data-lucide="beer" class="w-6 h-6 stroke-[2.5]"></i>
+          </span>
+          <span class="text-left">
+            <span
+              class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent block"
+            >
+              donderdagbier<span class="text-slate-400">.be</span>
+            </span>
+            <span
+              class="text-[10px] text-slate-500 uppercase tracking-wider font-bold block"
+              >Groot-Waregemse Caféwijzer</span
+            >
+          </span>
+        </a>
+        <span
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20"
+        >
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          Huidig seizoen 2026
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-3xl mx-auto px-4 py-8">
+      <a
+        href="index.html"
+        class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-amber-400 transition-colors mb-6 group"
+      >
+        <i
+          data-lucide="arrow-left"
+          class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
+        ></i>
+        <span>Terug naar overzicht</span>
+      </a>
+
+      <section aria-labelledby="faq-title">
+        <span
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-[10px] font-bold uppercase tracking-wider mb-2 border border-amber-500/20"
+        >
+          <i data-lucide="message-circle-question" class="w-3.5 h-3.5"></i>
+          FAQ
+        </span>
+        <h1 id="faq-title" class="text-2xl md:text-3xl font-black text-white">
+          Veelgestelde vragen
+        </h1>
+        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+          Wie we zijn, hoe we punten geven en wat je met de site kunt doen.
+        </p>
+      </section>
+
+      <div class="mt-8 space-y-2">
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Wat is donderdagbier.be?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            Een vaste groep vrienden trekt elke donderdag naar een ander café in
+            Groot-Waregem. We drinken er een pint en een picon, en elk jurylid
+            geeft punten. Op deze site houden we bij waar we al geweest zijn,
+            hoe elk café scoorde en waar we de volgende keer naartoe gaan.
+          </div>
+        </details>
+
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Waarom zie ik alleen initialen van de juryleden?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            De juryleden blijven bewust anoniem. Iedereen moet eerlijk punten
+            kunnen geven, ook een lage score, zonder dat de uitbater of de
+            vaste klanten van een café weten wie dat was. Daarom tonen we
+            alleen initialen. Die zijn wel vast, zodat je kunt zien hoe streng
+            of mild een jurylid doorheen het seizoen punten geeft.
+          </div>
+        </details>
+
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Hoe wordt de score berekend?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            Elk jurylid geeft punten op 12 voor pils, picon, bediening,
+            gezelligheid, muziek en aanbod, samen maximaal 72. De eindscore is
+            het totaal van alle juryleden, gedeeld door het maximum dat ze
+            samen konden geven. De volledige uitleg met een rekenvoorbeeld
+            staat bij de
+            <a href="regels.html" class="text-amber-400 hover:underline">regels</a>.
+          </div>
+        </details>
+
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Waarom heeft een café 0 punten voor picon?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            Dan was er geen picon te krijgen. De categorie valt niet weg, maar
+            krijgt 0 op 12 bij elk jurylid. Picon hoort bij de donderdag, dus
+            een café zonder picon mist punten.
+          </div>
+        </details>
+
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Wat betekent NVT?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            Niet van toepassing. We zijn langs geweest, maar een eerlijke score
+            geven lukte niet. Het café was bijvoorbeeld dicht, sloot vroeger,
+            of bleek geen echt café te zijn. Een NVT-café staat niet in de
+            ranking en telt niet mee in de rapporten.
+          </div>
+        </details>
+
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Kloppen de prijzen nog?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            Het zijn de prijzen die we betaald hebben op de avond van ons
+            bezoek. Sindsdien kunnen ze veranderd zijn.
+          </div>
+        </details>
+
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Waarom staan sommige cafés niet op de kaart?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            Van enkele cafés kennen we de exacte ligging nog niet, bijvoorbeeld
+            omdat ze enkel in de zomer open zijn of omdat de naam op meerdere
+            plaatsen past. Je vindt ze wel in de lijst. Onder de kaart staat
+            hoeveel cafés er (nog) niet op staan.
+          </div>
+        </details>
+
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Hoe weet ik waar jullie volgende donderdag zijn?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            De volgende halte staat bovenaan op de
+            <a href="index.html" class="text-amber-400 hover:underline">startpagina</a>.
+            Wil je een seintje krijgen, volg dan onze
+            <a href="rss.html" class="text-amber-400 hover:underline">RSS-feed</a>.
+            Je krijgt dan ook een bericht bij elke nieuwe score.
+          </div>
+        </details>
+
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Mijn café staat er niet bij, of er klopt iets niet. Wat nu?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            Laat het ons weten via een
+            <a href="https://github.com/MichelMichels/donderdagbier/issues/new" class="text-amber-400 hover:underline" rel="noopener" target="_blank">issue op GitHub</a>.
+            Een café zetten we op de lijst als het in Groot-Waregem ligt en je
+            er op een donderdagavond binnen kunt voor een pint.
+          </div>
+        </details>
+
+        <details class="faq-item group bg-slate-900/60 border border-slate-800 rounded-2xl open:border-amber-500/30">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-3.5 text-sm font-bold text-white">
+            Wie heeft de site gemaakt?
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
+            De code is volledig met behulp van AI geschreven, op basis van onze
+            vragen en feedback. Het idee, de cafélijst, de scores en de prijzen
+            komen van ons. De verslagen schrijven we op basis van onze eigen
+            indrukken, al heeft AI sommige wat mooier verwoord. De broncode
+            staat op
+            <a href="https://github.com/MichelMichels/donderdagbier" class="text-amber-400 hover:underline" rel="noopener" target="_blank">GitHub</a>.
+          </div>
+        </details>
+      </div>
+
+      <p class="mt-10 text-xs text-slate-500">
+        Alle afspraken op een rij vind je bij de
+        <a href="regels.html" class="text-amber-400 hover:underline">regels</a>.
+      </p>
+    </main>
+
+    <footer
+      class="border-t border-slate-900 bg-slate-950/80 py-8 text-slate-500 text-xs"
+    >
+      <div
+        class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="p-1.5 bg-slate-900 rounded-lg text-amber-500">
+            <i data-lucide="beer" class="w-4 h-4"></i>
+          </span>
+          <span class="font-bold text-slate-300">donderdagbier.be</span>
+          <a href="rss.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Volg ons via RSS"><i data-lucide="rss" class="w-3 h-3"></i>RSS</a>
+          <a href="regels.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="De regels"><i data-lucide="scroll-text" class="w-3 h-3"></i>Regels</a>
+          <a href="faq.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Veelgestelde vragen"><i data-lucide="message-circle-question" class="w-3 h-3"></i>FAQ</a>
+        </div>
+        <p class="text-center md:text-right">
+          &copy; 2026 donderdagbier.be. Alle rechten voorbehouden. Wij promoten
+          verantwoord alcoholgebruik. Schol!
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

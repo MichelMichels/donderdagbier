@@ -20,6 +20,8 @@ De site is statisch en draait op GitHub Pages. Alle gegevens staan in [`cafes.js
 | --- | --- |
 | `index.html` | Overzicht, ranking, lijst en kaart, detailpagina's per café |
 | `rapporten.html` | Seizoensrapport met grafieken en statistieken |
+| `regels.html` | De regels en de berekening van de score |
+| `faq.html` | Veelgestelde vragen |
 | `rss.html` | Uitleg over de RSS-feed |
 | `changelog.html` | Alle wijzigingen per versie |
 | `app.js`, `styles.css` | De logica en de opmaak van de site |
