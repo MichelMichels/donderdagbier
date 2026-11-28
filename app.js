@@ -1,6 +1,6 @@
 /**
  * Donderdagbier.be - Application Logic, Database, Roulette & Easter Eggs
- * Versie: v1.17.0
+ * Versie: v1.18.0
  */
 
 // De complete, actieve lijst van cafés (Groot-Waregem: Waregem en de deelgemeentes Beveren-Leie, Desselgem, Nieuwenhove en Sint-Eloois-Vijve)
@@ -135,11 +135,17 @@ function renderNextVisitBanner() {
           ${nextCafe.location}
         </p>
       </div>
-      <div
-        class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-400 text-xs font-extrabold"
-      >
-        <i data-lucide="sparkles" class="w-4 h-4"></i>
-        <span>Binnenkort!</span>
+      <div class="flex flex-col items-start sm:items-end gap-2">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-400 text-xs font-extrabold"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Binnenkort!</span>
+        </div>
+        <a href="rss.html" class="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-amber-400 transition-colors">
+          <i data-lucide="rss" class="w-3.5 h-3.5"></i>
+          <span>Krijg een seintje bij de volgende halte</span>
+        </a>
       </div>
     </div>
   `;
@@ -1802,7 +1808,22 @@ function showPage(pageId) {
     cafeMap.closePopup();
     cafeMap.invalidateSize();
   }
+  // Adresbalk bijwerken zodat een detailpagina deelbaar is (en links uit de RSS-feed werken)
+  if (targetPage) {
+    const hash = pageId === "overview" ? "" : `#${pageId}`;
+    if (location.hash !== hash) {
+      history.replaceState(null, "", hash || location.pathname + location.search);
+    }
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/** Opent de pagina uit de adresbalk, bv. #detail-de-knok */
+function showPageFromHash() {
+  const pageId = decodeURIComponent(location.hash.slice(1));
+  if (pageId && document.getElementById(`page-${pageId}`)) {
+    showPage(pageId);
+  }
 }
 
 // ================= STAMINEE ROULETTE LOGICA =================
@@ -2017,6 +2038,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderCafeAnalytics();
   renderCafeDetailPages();
   lucide.createIcons();
+  showPageFromHash();
+  window.addEventListener("hashchange", showPageFromHash);
 
   const searchInput = document.getElementById("search-input");
   if (searchInput) {

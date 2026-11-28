@@ -1,0 +1,50 @@
+# Publiceert de site op GitHub Pages en bouwt bij elke push de RSS-feed
+# (feed.xml) op uit de git-geschiedenis van cafes.json.
+name: Site publiceren
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # volledige geschiedenis nodig voor de feed
+
+      - name: RSS-feed opbouwen
+        run: node scripts/build-feed.mjs
+
+      - name: Site samenstellen
+        run: |
+          mkdir _site
+          git ls-files | grep -vE '^(\.github/|scripts/|\.gitignore$)' | xargs cp --parents -t _site
+          cp feed.xml _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

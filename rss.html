@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSS-feed | Donderdagbier.be</title>
+    <meta name="description" content="Volg donderdagbier.be via RSS en krijg een bericht bij elke volgende halte en elke nieuwe score." />
+    <link rel="alternate" type="application/rss+xml" title="donderdagbier.be" href="https://donderdagbier.be/feed.xml" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              amber: {
+                50: "#fdf8ee",
+                100: "#fbf0d5",
+                400: "#fbbf24",
+                500: "#f59e0b",
+                600: "#d97706",
+                900: "#78350f",
+              },
+              dark: {
+                950: "#090d16",
+                900: "#0f172a",
+                800: "#1e293b",
+                700: "#334155",
+              },
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=1.18.0" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body
+    class="bg-dark-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-dark-900"
+  >
+    <header
+      class="border-b border-slate-800/80 bg-dark-950/90 backdrop-blur sticky top-0 z-50"
+    >
+      <div
+        class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center gap-2">
+          <span class="p-2 bg-amber-500 rounded-xl text-dark-900">
+            <i data-lucide="beer" class="w-6 h-6 stroke-[2.5]"></i>
+          </span>
+          <span class="text-left">
+            <span
+              class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent block"
+            >
+              donderdagbier<span class="text-slate-400">.be</span>
+            </span>
+            <span
+              class="text-[10px] text-slate-500 uppercase tracking-wider font-bold block"
+              >Groot-Waregemse Caféwijzer</span
+            >
+          </span>
+        </a>
+        <span
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20"
+        >
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          Huidig seizoen 2026
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-3xl mx-auto px-4 py-8">
+      <a
+        href="index.html"
+        class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-amber-400 transition-colors mb-6 group"
+      >
+        <i
+          data-lucide="arrow-left"
+          class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
+        ></i>
+        <span>Terug naar overzicht</span>
+      </a>
+
+      <section aria-labelledby="rss-title">
+        <span
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-[10px] font-bold uppercase tracking-wider mb-2 border border-amber-500/20"
+        >
+          <i data-lucide="rss" class="w-3.5 h-3.5"></i>
+          RSS-feed
+        </span>
+        <h1 id="rss-title" class="text-2xl md:text-3xl font-black text-white">
+          Mis geen enkele donderdag
+        </h1>
+        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+          Met onze RSS-feed weet je als eerste waar we volgende donderdag
+          pintjes drinken en hoe een café gescoord heeft. Je hoeft de site niet
+          telkens zelf te checken: nieuwe berichten verschijnen vanzelf in je
+          RSS-lezer.
+        </p>
+      </section>
+
+      <!-- Feed-adres -->
+      <section
+        class="mt-8 bg-slate-900/60 border border-slate-800 rounded-2xl p-5"
+        aria-labelledby="feed-url-title"
+      >
+        <h2 id="feed-url-title" class="text-sm font-bold text-white mb-3">
+          Het adres van de feed
+        </h2>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="feed-url"
+            type="text"
+            readonly
+            value="https://donderdagbier.be/feed.xml"
+            aria-label="Adres van de RSS-feed"
+            class="flex-grow min-w-0 bg-dark-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-mono text-amber-400 focus:outline-none focus:border-amber-500"
+            onclick="this.select()"
+          />
+          <button
+            id="copy-feed-url"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 text-dark-900 text-sm font-bold hover:bg-amber-400 transition-colors"
+          >
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Kopieer adres</span>
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-2">
+          Dit adres plak je in je RSS-lezer. Open je het rechtstreeks in je
+          browser, dan zie je enkel code: dat is normaal.
+        </p>
+      </section>
+
+      <!-- Wat krijg je -->
+      <section class="mt-8" aria-labelledby="what-title">
+        <h2 id="what-title" class="text-lg font-extrabold text-white mb-3">
+          Wat krijg je binnen?
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-amber-400 mb-1.5">
+              <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+              <h3 class="text-sm font-bold">Volgende halte</h3>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Zodra we beslist hebben in welk café we de volgende donderdag
+              afspreken, krijg je een bericht met de naam en het adres.
+            </p>
+          </div>
+          <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-amber-400 mb-1.5">
+              <i data-lucide="star" class="w-4 h-4"></i>
+              <h3 class="text-sm font-bold">Nieuwe score</h3>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Na een bezoek komen de scores van de jury online. Je krijgt de
+              eindscore, het juryverslag en een link naar het volledige
+              rapport.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hoe -->
+      <section class="mt-8" aria-labelledby="how-title">
+        <h2 id="how-title" class="text-lg font-extrabold text-white mb-3">
+          Zo stel je het in
+        </h2>
+        <ol class="space-y-3">
+          <li class="flex gap-3">
+            <span
+              class="shrink-0 w-7 h-7 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-extrabold flex items-center justify-center"
+              >1</span
+            >
+            <p class="text-sm text-slate-300 leading-relaxed">
+              <strong class="text-white">Kies een RSS-lezer.</strong> Dat is een
+              app of website die feeds voor je bijhoudt. Gratis opties zijn
+              <a href="https://feedly.com" class="text-amber-400 hover:underline" rel="noopener" target="_blank">Feedly</a>
+              en
+              <a href="https://www.inoreader.com" class="text-amber-400 hover:underline" rel="noopener" target="_blank">Inoreader</a>
+              (in je browser, op Android en iPhone) of
+              <a href="https://netnewswire.com" class="text-amber-400 hover:underline" rel="noopener" target="_blank">NetNewsWire</a>
+              (iPhone en Mac). Ook Outlook en Thunderbird kunnen RSS-feeds
+              volgen.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span
+              class="shrink-0 w-7 h-7 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-extrabold flex items-center justify-center"
+              >2</span
+            >
+            <p class="text-sm text-slate-300 leading-relaxed">
+              <strong class="text-white">Kopieer het adres van de feed</strong>
+              met de knop hierboven.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span
+              class="shrink-0 w-7 h-7 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-extrabold flex items-center justify-center"
+              >3</span
+            >
+            <p class="text-sm text-slate-300 leading-relaxed">
+              <strong class="text-white">Voeg de feed toe in je lezer.</strong>
+              Zoek naar een knop als "Feed toevoegen", "Abonneren" of een
+              plusteken en plak het adres. In de meeste lezers volstaat het
+              ook om gewoon donderdagbier.be in te typen.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Laatste berichten -->
+      <section class="mt-10" aria-labelledby="latest-title">
+        <h2 id="latest-title" class="text-lg font-extrabold text-white mb-1">
+          Recent in de feed
+        </h2>
+        <p class="text-xs text-slate-500 mb-3">
+          Zo zien de berichten eruit die je in je lezer krijgt.
+        </p>
+        <ul id="feed-preview" class="space-y-2">
+          <li class="text-sm text-slate-500 italic">Berichten laden…</li>
+        </ul>
+      </section>
+
+      <!-- Wat is RSS -->
+      <section
+        class="mt-10 border-t border-slate-800 pt-6"
+        aria-labelledby="about-rss-title"
+      >
+        <h2 id="about-rss-title" class="text-sm font-bold text-white mb-2">
+          Wat is RSS eigenlijk?
+        </h2>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          RSS is een open standaard waarmee websites hun nieuwe berichten in
+          een vaste vorm aanbieden. Een RSS-lezer haalt die op en zet alles van
+          de sites die jij volgt overzichtelijk bij elkaar. Je hoeft geen
+          account bij ons aan te maken en we krijgen geen e-mailadres of andere
+          gegevens van je. Wil je niet meer volgen? Dan verwijder je de feed
+          gewoon uit je lezer.
+        </p>
+      </section>
+    </main>
+
+    <footer
+      class="border-t border-slate-900 bg-slate-950/80 py-8 text-slate-500 text-xs"
+    >
+      <div
+        class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-2">
+          <span class="p-1.5 bg-slate-900 rounded-lg text-amber-500">
+            <i data-lucide="beer" class="w-4 h-4"></i>
+          </span>
+          <span class="font-bold text-slate-300">donderdagbier.be</span>
+          <a href="rss.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Volg ons via RSS"><i data-lucide="rss" class="w-3 h-3"></i>RSS</a>
+        </div>
+        <p class="text-center md:text-right">
+          &copy; 2026 donderdagbier.be. Alle rechten voorbehouden. Wij promoten
+          verantwoord alcoholgebruik. Schol!
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Kopieerknop voor het feed-adres
+      document.getElementById("copy-feed-url").addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        const input = document.getElementById("feed-url");
+        const label = button.querySelector("span");
+        try {
+          await navigator.clipboard.writeText(input.value);
+        } catch {
+          input.select();
+          document.execCommand("copy");
+        }
+        label.textContent = "Gekopieerd";
+        setTimeout(() => (label.textContent = "Kopieer adres"), 2000);
+      });
+
+      // Voorbeeld van de laatste berichten uit feed.xml
+      (async () => {
+        const list = document.getElementById("feed-preview");
+        try {
+          const response = await fetch("feed.xml", { cache: "no-cache" });
+          if (!response.ok) throw new Error(response.status);
+          const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+          const items = [...xml.querySelectorAll("item")].slice(0, 5);
+          if (!items.length) throw new Error("leeg");
+          list.replaceChildren(
+            ...items.map((item) => {
+              const get = (tag) => item.querySelector(tag)?.textContent ?? "";
+              const li = document.createElement("li");
+              const link = document.createElement("a");
+              link.href = get("link");
+              link.className =
+                "flex items-center gap-3 bg-slate-900/60 border border-slate-800 hover:border-amber-500/40 rounded-xl px-4 py-3 transition-colors";
+              const badge = document.createElement("span");
+              badge.className =
+                "shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border " +
+                (get("category") === "Volgende halte"
+                  ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                  : "bg-amber-500/10 text-amber-400 border-amber-500/20");
+              badge.textContent = get("category");
+              const title = document.createElement("span");
+              title.className = "flex-grow min-w-0 text-sm font-semibold text-white truncate";
+              title.textContent = get("title");
+              const date = document.createElement("span");
+              date.className = "shrink-0 text-[11px] text-slate-500";
+              date.textContent = new Date(get("pubDate")).toLocaleDateString("nl-BE");
+              link.append(badge, title, date);
+              li.append(link);
+              return li;
+            }),
+          );
+        } catch (error) {
+          list.innerHTML =
+            '<li class="text-sm text-slate-500 italic">De berichten konden niet geladen worden.</li>';
+        }
+      })();
+
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
