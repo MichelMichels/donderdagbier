@@ -1,6 +1,6 @@
 /**
  * Donderdagbier.be - Application Logic, Database, Roulette & Easter Eggs
- * Versie: v1.16.0
+ * Versie: v1.17.0
  */
 
 // De complete, actieve lijst van cafés (Groot-Waregem: Waregem en de deelgemeentes Beveren-Leie, Desselgem, Nieuwenhove en Sint-Eloois-Vijve)
@@ -271,7 +271,7 @@ function cafePopupHtml(cafe) {
   if (cafe.rated) {
     const stats = computeScoreStats(cafe);
     const scoreLine = stats
-      ? `<div class="map-popup-score">★ ${stats.percent.toFixed(2)}%</div>`
+      ? `<div class="map-popup-score">★ ${formatNumber(stats.percent, 2)}%</div>`
       : `<div class="map-popup-score map-popup-nvt">NVT · geen score</div>`;
     const slug = getCafeSlug(cafe);
     return `
@@ -357,7 +357,7 @@ function renderCafes() {
       const scoreBlock = stats
         ? `<div class="flex items-center gap-1 text-amber-400 text-xs font-bold">
                             <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
-                            <span>${stats.percent.toFixed(2)}%</span>
+                            <span>${formatNumber(stats.percent, 2)}%</span>
                         </div>`
         : `<span class="text-slate-500 text-xs font-bold">Geen score</span>`;
 
@@ -502,7 +502,7 @@ function renderLeaderboard() {
                 <span class="block text-[10px] text-slate-500 uppercase font-bold">Score</span>
                 <span class="text-2xl font-black ${
                   isFirst ? "text-amber-400" : "text-slate-400"
-                }">${stats.percent.toFixed(2)}%</span>
+                }">${formatNumber(stats.percent, 2)}%</span>
               </div>
               <div class="p-2 ${
                 isFirst
@@ -536,9 +536,14 @@ function parseCafePrice(value) {
   return hasPrice(value) ? value : null;
 }
 
+/** Belgische schrijfwijze met decimale komma: 64,17 */
+function formatNumber(value, digits) {
+  return value.toFixed(digits).replace(".", ",");
+}
+
 /** Belgische schrijfwijze: €2,50 */
 function formatEuro(price) {
-  return `€${price.toFixed(2).replace(".", ",")}`;
+  return `€${formatNumber(price, 2)}`;
 }
 
 /**
@@ -711,14 +716,14 @@ function heatLegend() {
 function renderHeatTable(container, firstHeader, extraHeader, lastHeader, rows, footer) {
   const cell = (value, title) => `
     <td class="p-0.5">
-      <div class="rounded-md px-2 py-1.5 text-center font-bold text-white" style="background: ${heatColor(value, CATEGORY_MAX)}" title="${escapeHtml(title)}">${value.toFixed(1)}</div>
+      <div class="rounded-md px-2 py-1.5 text-center font-bold text-white" style="background: ${heatColor(value, CATEGORY_MAX)}" title="${escapeHtml(title)}">${formatNumber(value, 1)}</div>
     </td>
   `;
   const renderRow = (row, isFooter = false) => `
     <tr class="${isFooter ? "border-t border-slate-700" : ""}">
       <th scope="row" class="p-1.5 pr-3 text-left font-semibold ${isFooter ? "text-slate-400" : "text-slate-200"} whitespace-nowrap max-w-[12rem] truncate" title="${escapeHtml(row.label)}">${escapeHtml(row.label)}</th>
       ${extraHeader ? `<td class="p-1.5 text-center text-slate-400">${escapeHtml(row.extra ?? "")}</td>` : ""}
-      ${row.values.map((value, index) => cell(value, `${row.label} · ${JUDGE_CATEGORIES[index]}: ${value.toFixed(2)} / ${CATEGORY_MAX}`)).join("")}
+      ${row.values.map((value, index) => cell(value, `${row.label} · ${JUDGE_CATEGORIES[index]}: ${formatNumber(value, 2)} / ${CATEGORY_MAX}`)).join("")}
       <td class="p-1.5 pl-3 text-right font-bold text-amber-400 whitespace-nowrap">${escapeHtml(row.summary)}</td>
     </tr>
   `;
@@ -803,7 +808,7 @@ function renderValueChart(container, ratedCafes) {
       const isTop = topNames.has(point.name);
       return `
         <circle cx="${x(point.price)}" cy="${y(point.percent)}" r="7" fill="${isTop ? "#34d399" : "#f59e0b"}" fill-opacity="0.9" stroke="#0f172a" stroke-width="2">
-          <title>${escapeHtml(point.name)}: ${point.percent.toFixed(2)}% voor ${formatEuro(point.price)}</title>
+          <title>${escapeHtml(point.name)}: ${formatNumber(point.percent, 2)}% voor ${formatEuro(point.price)}</title>
         </circle>
       `;
     })
@@ -821,7 +826,7 @@ function renderValueChart(container, ratedCafes) {
   container.innerHTML = `
     <svg class="w-full h-auto" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="value-chart-title value-chart-desc">
       <title id="value-chart-title">Pilsprijs tegenover jury-score</title>
-      <desc id="value-chart-desc">${points.map((p) => `${escapeHtml(p.name)}: ${formatEuro(p.price)}, ${p.percent.toFixed(2)}%`).join(", ")}</desc>
+      <desc id="value-chart-desc">${points.map((p) => `${escapeHtml(p.name)}: ${formatEuro(p.price)}, ${formatNumber(p.percent, 2)}%`).join(", ")}</desc>
       <g aria-hidden="true">
         ${grid}
         ${means}
@@ -837,7 +842,7 @@ function renderValueChart(container, ratedCafes) {
           (point, index) => `
             <li class="flex items-center justify-between gap-3 text-[11px]">
               <span class="text-slate-300 truncate"><span class="text-emerald-400 font-bold mr-1">${index + 1}.</span>${escapeHtml(point.name)}</span>
-              <span class="text-slate-400 shrink-0">${point.percent.toFixed(1)}% · ${formatEuro(point.price)} · <span class="text-emerald-400 font-bold">${point.value.toFixed(1)} %-punt per euro</span></span>
+              <span class="text-slate-400 shrink-0">${formatNumber(point.percent, 1)}% · ${formatEuro(point.price)} · <span class="text-emerald-400 font-bold">${formatNumber(point.value, 1)} %-punt per euro</span></span>
             </li>
           `,
         )
@@ -901,7 +906,7 @@ function renderScoreTimeline(container, ratedCafes) {
     .map(
       (visit, i) => `
         <circle cx="${x(i)}" cy="${y(visit.percent)}" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2">
-          <title>${escapeHtml(visit.name)} (${visit.date.toLocaleDateString("nl-BE")}): ${visit.percent.toFixed(2)}%</title>
+          <title>${escapeHtml(visit.name)} (${visit.date.toLocaleDateString("nl-BE")}): ${formatNumber(visit.percent, 2)}%</title>
         </circle>
       `,
     )
@@ -912,7 +917,7 @@ function renderScoreTimeline(container, ratedCafes) {
   container.innerHTML = `
     <svg class="w-full h-auto" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="timeline-chart-title timeline-chart-desc">
       <title id="timeline-chart-title">Seizoensverloop van de jury-scores</title>
-      <desc id="timeline-chart-desc">${visits.map((v) => `${v.date.toLocaleDateString("nl-BE")} ${escapeHtml(v.name)}: ${v.percent.toFixed(2)}%`).join(", ")}</desc>
+      <desc id="timeline-chart-desc">${visits.map((v) => `${v.date.toLocaleDateString("nl-BE")} ${escapeHtml(v.name)}: ${formatNumber(v.percent, 2)}%`).join(", ")}</desc>
       <g aria-hidden="true">
         ${grid}
         ${xLabels}
@@ -923,8 +928,8 @@ function renderScoreTimeline(container, ratedCafes) {
     </svg>
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[11px] text-slate-400">
       <span class="inline-flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>Score per bezoek</span>
-      <span class="inline-flex items-center gap-1.5"><span class="inline-block w-4 border-t-2 border-dashed border-slate-200"></span>Lopend gemiddelde ${latest.runningAverage.toFixed(2)}%</span>
-      <span>Hoogste: ${escapeHtml(best.name)} (${best.percent.toFixed(2)}%)</span>
+      <span class="inline-flex items-center gap-1.5"><span class="inline-block w-4 border-t-2 border-dashed border-slate-200"></span>Lopend gemiddelde ${formatNumber(latest.runningAverage, 2)}%</span>
+      <span>Hoogste: ${escapeHtml(best.name)} (${formatNumber(best.percent, 2)}%)</span>
     </div>
   `;
 }
@@ -938,7 +943,7 @@ function renderCategoryHeatmap(container, ratedCafes) {
   const rows = ratedCafes.map(({ cafe, stats }) => ({
     label: cafe.displayName || cafe.name,
     values: stats.categoryAverages,
-    summary: `${stats.percent.toFixed(1)}%`,
+    summary: `${formatNumber(stats.percent, 1)}%`,
   }));
   const footer = {
     label: "Gemiddelde",
@@ -947,7 +952,7 @@ function renderCategoryHeatmap(container, ratedCafes) {
         ratedCafes.reduce((sum, entry) => sum + entry.stats.categoryAverages[index], 0) /
         ratedCafes.length,
     ),
-    summary: `${(ratedCafes.reduce((sum, entry) => sum + entry.stats.percent, 0) / ratedCafes.length).toFixed(1)}%`,
+    summary: `${formatNumber(ratedCafes.reduce((sum, entry) => sum + entry.stats.percent, 0) / ratedCafes.length, 1)}%`,
   };
   renderHeatTable(container, "Café", null, "Totaal", rows, footer);
 }
@@ -992,7 +997,7 @@ function renderConsensusChart(container, ratedCafes) {
     <div class="bg-slate-950/40 border border-slate-800 rounded-xl p-3 min-w-0">
       <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500">${label}</p>
       <p class="text-sm font-extrabold ${accent} mt-1 truncate" title="${escapeHtml(row.name)}">${escapeHtml(row.name)}</p>
-      <p class="text-[10px] text-slate-500 mt-1">Spreiding ±${row.spread.toFixed(1)} %-punt</p>
+      <p class="text-[10px] text-slate-500 mt-1">Spreiding ±${formatNumber(row.spread, 1)} %-punt</p>
     </div>
   `;
 
@@ -1009,13 +1014,13 @@ function renderConsensusChart(container, ratedCafes) {
             <li>
               <div class="flex items-center justify-between gap-3 mb-1">
                 <span class="text-[11px] text-slate-300 truncate" title="${safeName}">${safeName}</span>
-                <span class="text-[11px] text-slate-400 shrink-0">${row.min.toFixed(0)}–${row.max.toFixed(0)}% · ±${row.spread.toFixed(1)}</span>
+                <span class="text-[11px] text-slate-400 shrink-0">${row.min.toFixed(0)}–${row.max.toFixed(0)}% · ±${formatNumber(row.spread, 1)}</span>
               </div>
               <div class="relative h-3 rounded-full bg-slate-800" role="img" aria-label="${safeName}: ${row.judges.map((j) => `${escapeHtml(j.initials)} ${j.percent.toFixed(0)}%`).join(", ")}">
                 <div class="absolute inset-y-0 rounded-full bg-amber-500/25" style="left: ${pos(row.min)}%; width: ${pos(row.max) - pos(row.min)}%"></div>
                 ${row.judges
                   .map(
-                    (judge) => `<span class="absolute top-1/2 w-2.5 h-2.5 -ml-[5px] -mt-[5px] rounded-full bg-amber-400 border border-slate-950" style="left: ${pos(judge.percent)}%" title="${escapeHtml(judge.initials)}: ${judge.percent.toFixed(1)}%"></span>`,
+                    (judge) => `<span class="absolute top-1/2 w-2.5 h-2.5 -ml-[5px] -mt-[5px] rounded-full bg-amber-400 border border-slate-950" style="left: ${pos(judge.percent)}%" title="${escapeHtml(judge.initials)}: ${formatNumber(judge.percent, 1)}%"></span>`,
                   )
                   .join("")}
               </div>
@@ -1057,7 +1062,7 @@ function renderJudgeProfile(container, ratedCafes) {
       label: initials,
       extra: profile.cafeCount,
       values,
-      summary: `${overall.toFixed(1)}`,
+      summary: `${formatNumber(overall, 1)}`,
       cafeCount: profile.cafeCount,
     };
   }).sort((a, b) => b.cafeCount - a.cafeCount || a.label.localeCompare(b.label));
@@ -1112,7 +1117,7 @@ function renderSeasonProgress(container) {
     <div class="h-3 rounded-full bg-slate-800 overflow-hidden" role="progressbar" aria-label="Seizoensvoortgang" aria-valuenow="${visited.length}" aria-valuemin="0" aria-valuemax="${total}">
       <div class="h-full rounded-full bg-gradient-to-r from-amber-600 to-amber-400" style="width: ${percent}%"></div>
     </div>
-    <p class="text-[11px] text-slate-500 mt-2">Nog ${remaining} ${remaining === 1 ? "café" : "cafés"} te gaan · gemiddeld ${pace.toFixed(1).replace(".", ",")} bezoeken per maand</p>
+    <p class="text-[11px] text-slate-500 mt-2">Nog ${remaining} ${remaining === 1 ? "café" : "cafés"} te gaan · gemiddeld ${formatNumber(pace, 1)} bezoeken per maand</p>
     <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 mt-5 mb-2">Bezoeken per maand</p>
     <ol class="space-y-2">
       ${months
@@ -1298,14 +1303,14 @@ function renderCafeAnalytics() {
     ),
     metricCard(
       "Gemiddelde score",
-      averageScore === null ? "—" : `${averageScore.toFixed(2)}%`,
+      averageScore === null ? "—" : `${formatNumber(averageScore, 2)}%`,
       "Gemiddelde van de caféscores",
     ),
     metricCard(
       "Koploper",
       leader ? leader.cafe.displayName || leader.cafe.name : "Nog geen score",
       leader
-        ? `${leader.stats.percent.toFixed(2)}% jury-score`
+        ? `${formatNumber(leader.stats.percent, 2)}% jury-score`
         : "Beoordeel een café om te starten",
     ),
     metricCard(
@@ -1321,7 +1326,7 @@ function renderCafeAnalytics() {
     metricCard(
       "Strengste jurylid",
       strictestJudge
-        ? `${strictestJudge.initials} · ${strictestJudge.average.toFixed(2)} / ${CATEGORY_MAX}`
+        ? `${strictestJudge.initials} · ${formatNumber(strictestJudge.average, 2)} / ${CATEGORY_MAX}`
         : "Nog geen scores",
       strictestJudge
         ? `Gemiddelde over ${strictestJudge.cafeCount} ${strictestJudge.cafeCount === 1 ? "café" : "cafés"}`
@@ -1330,7 +1335,7 @@ function renderCafeAnalytics() {
     metricCard(
       "Minst strenge jurylid",
       leastStrictJudge
-        ? `${leastStrictJudge.initials} · ${leastStrictJudge.average.toFixed(2)} / ${CATEGORY_MAX}`
+        ? `${leastStrictJudge.initials} · ${formatNumber(leastStrictJudge.average, 2)} / ${CATEGORY_MAX}`
         : "Nog geen scores",
       leastStrictJudge
         ? `Gemiddelde over ${leastStrictJudge.cafeCount} ${leastStrictJudge.cafeCount === 1 ? "café" : "cafés"}`
@@ -1355,7 +1360,7 @@ function renderCafeAnalytics() {
               <li>
                 <div class="flex items-center justify-between gap-3 mb-1">
                   <span class="text-[11px] text-slate-300 truncate" title="${safeName}">${safeName}</span>
-                  <span class="text-[11px] font-bold text-amber-400 shrink-0">${stats.percent.toFixed(2)}%</span>
+                  <span class="text-[11px] font-bold text-amber-400 shrink-0">${formatNumber(stats.percent, 2)}%</span>
                 </div>
                 <div
                   class="h-2 rounded-full bg-slate-800 overflow-hidden"
@@ -1395,7 +1400,7 @@ function renderCafeAnalytics() {
               <li>
                 <div class="flex items-center justify-between gap-3 mb-1">
                   <span class="text-[11px] text-slate-300">${escapeHtml(name)}</span>
-                  <span class="text-[11px] font-bold text-amber-400 shrink-0">${average.toFixed(1)} / ${CATEGORY_MAX}</span>
+                  <span class="text-[11px] font-bold text-amber-400 shrink-0">${formatNumber(average, 1)} / ${CATEGORY_MAX}</span>
                 </div>
                 <div
                   class="h-2 rounded-full bg-slate-800 overflow-hidden"
@@ -1462,7 +1467,7 @@ function renderCafeDetailContent(cafe) {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     cafe.mapsQuery || `${displayName} ${address}`,
   )}`;
-  const percentText = stats ? `${stats.percent.toFixed(2)}%` : "NVT";
+  const percentText = stats ? `${formatNumber(stats.percent, 2)}%` : "NVT";
   const piconAvailable = hasPrice(cafe.pricePicon);
 
   const piconFiche = piconAvailable
@@ -1509,7 +1514,7 @@ function renderCafeDetailContent(cafe) {
         <div class="bg-slate-950/80 border border-slate-800 px-6 py-4 rounded-xl text-center min-w-[140px]">
           <span class="block text-[10px] text-slate-500 uppercase font-extrabold tracking-wider">Eindscore</span>
           <span class="text-3xl font-black text-amber-400">${percentText}</span>
-          <span class="block text-[10px] text-slate-400 mt-0.5">${stats.totalPoints.toFixed(1)} / ${stats.totalMax} ptn</span>
+          <span class="block text-[10px] text-slate-400 mt-0.5">${formatNumber(stats.totalPoints, 1)} / ${stats.totalMax} ptn</span>
         </div>`
     : `
         <div class="bg-slate-950/80 border border-rose-500/30 px-6 py-4 rounded-xl text-center min-w-[140px]">
@@ -1565,7 +1570,7 @@ function renderDetailScoreSections(stats, piconAvailable) {
     (label, index) => `
       <div class="bg-slate-900/40 border border-slate-800/60 rounded-xl p-4 text-center">
         <span class="block text-xs text-slate-500 font-semibold mb-1">${label}</span>
-        <span class="text-xl font-bold text-white">${stats.categoryAverages[index].toFixed(1)}</span>
+        <span class="text-xl font-bold text-white">${formatNumber(stats.categoryAverages[index], 1)}</span>
         <span class="text-[10px] text-slate-500 block">/ ${CATEGORY_MAX}</span>
         ${index === piconIndex && !piconAvailable ? '<span class="text-[10px] text-rose-400/80 block mt-1">Geen picon</span>' : ""}
       </div>`,
@@ -1582,7 +1587,7 @@ function renderDetailScoreSections(stats, piconAvailable) {
         <td class="p-4 font-bold text-white">${judge.initials}</td>
         ${judge.scores.map((score) => `<td class="p-4 text-center">${score}</td>`).join("")}
         <td class="p-4 text-right font-semibold">${judge.total}</td>
-        <td class="p-4 text-right text-amber-500 font-semibold">${judge.percent.toFixed(2)}%</td>
+        <td class="p-4 text-right text-amber-500 font-semibold">${formatNumber(judge.percent, 2)}%</td>
       </tr>`,
     )
     .join("");
@@ -1590,7 +1595,7 @@ function renderDetailScoreSections(stats, piconAvailable) {
   const categoryAverageCells = stats.categoryAverages
     .map(
       (avg) =>
-        `<td class="p-4 text-center text-amber-400">${avg.toFixed(1)}</td>`,
+        `<td class="p-4 text-center text-amber-400">${formatNumber(avg, 1)}</td>`,
     )
     .join("");
 
@@ -1629,8 +1634,8 @@ function renderDetailScoreSections(stats, piconAvailable) {
             <tr class="border-t border-slate-800 text-white font-bold bg-slate-950/60">
               <td class="p-4">Gemiddelde</td>
               ${categoryAverageCells}
-              <td class="p-4 text-right text-amber-400">${stats.totalPoints.toFixed(1)}</td>
-              <td class="p-4 text-right text-amber-400">${stats.percent.toFixed(2)}%</td>
+              <td class="p-4 text-right text-amber-400">${formatNumber(stats.totalPoints, 1)}</td>
+              <td class="p-4 text-right text-amber-400">${formatNumber(stats.percent, 2)}%</td>
             </tr>
           </tfoot>
         </table>

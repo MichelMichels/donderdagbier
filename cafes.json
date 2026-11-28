@@ -251,10 +251,10 @@
     "mapsQuery": "De Knok Churchilllaan, Waregem",
     "report": "De Knok ademt de gezellige, volkse sfeer van een echt bruin café, met Marie-Christine als vertrouwd gezicht achter de bar. Volgens haar bestaat het café al sinds 1834 en is het daarmee het oudste café van Waregem dat nog steeds dezelfde naam draagt. Die lange geschiedenis en authentieke sfeer geven De Knok absoluut zijn eigen karakter. Jammer genoeg stond er geen Picon op het menu, wat meteen ook verklaart waarom de totaalscore wat aan de lage kant blijft.",
     "judges": [
-      {"initials": "SL", "scores": [9, 1, 11, 10, 10, 8] },
+      {"initials": "SL", "scores": [9, 0, 11, 10, 10, 8] },
       {"initials": "LV", "scores": [10, 0, 10, 9, 7, 7] },
-      {"initials": "GB", "scores": [10, 1, 11, 8, 7, 7] },
-      {"initials": "AB", "scores": [8, 2, 12, 10, 10, 6] },
+      {"initials": "GB", "scores": [10, 0, 11, 8, 7, 7] },
+      {"initials": "AB", "scores": [8, 0, 12, 10, 10, 6] },
       {"initials": "LD", "scores": [8, 0, 10, 10, 9, 6] },
       {"initials": "KD", "scores": [9, 0, 9, 10, 8, 5] },
       {"initials": "VV", "scores": [10, 0, 10, 11, 10, 7] }
