@@ -6,7 +6,7 @@ Elke donderdag trekken we met een vaste groep vrienden naar een ander café in G
 
 De website is volledig met behulp van AI geprogrammeerd. Elke regel code, van de kaart en de rapporten tot de RSS-feed en de GitHub Actions, is geschreven door AI-assistenten (GitHub Copilot en Claude), op basis van onze vragen en feedback.
 
-Het idee en de cijfers zijn wel van ons. De donderdagtraditie, de cafélijst, de juryscores, de prijzen en de verslagen komen uit onze eigen bezoeken. Niets daarvan is door AI verzonnen.
+Het idee en de cijfers zijn wel van ons. De donderdagtraditie, de cafélijst, de juryscores en de prijzen komen uit onze eigen bezoeken en zijn niet door AI verzonnen. De verslagen schrijven we op basis van onze eigen indrukken, al heeft AI sommige wat mooier verwoord.
 
 ## Zo werkt de site
 
