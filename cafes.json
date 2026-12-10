@@ -599,7 +599,7 @@
   },
   {
     "name": "De Gilde",
-    "nextVisit": false,
+    "nextVisit": true,
     "rated": false,
     "location": "Waregem",
     "lat": 50.87441,
