@@ -1,7 +1,7 @@
 [
   {
     "name": "Hermanos",
-    "nextVisit": false,
+    "nextVisit": true,
     "rated": false,
     "location": "Waregem",
     "lat": 50.89243,
