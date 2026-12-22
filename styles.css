@@ -211,3 +211,177 @@ body.drunk {
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
+
+/* ================= SEIZOENSTHEMA: KERST (seasonal.js) ================= */
+
+/* Lichtjessnoer onderaan de header */
+.xmas-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 14px;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  pointer-events: none;
+  padding: 0 6px;
+}
+
+.xmas-lights span {
+  flex: none;
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 45% 45%;
+  margin-top: 3px;
+  animation: xmasTwinkle 1.4s ease-in-out infinite alternate;
+}
+
+.xmas-lights span:nth-child(4n + 1) { background: #ef4444; color: #ef4444; }
+.xmas-lights span:nth-child(4n + 2) { background: #22c55e; color: #22c55e; }
+.xmas-lights span:nth-child(4n + 3) { background: #fbbf24; color: #fbbf24; }
+.xmas-lights span:nth-child(4n + 4) { background: #38bdf8; color: #38bdf8; }
+
+@keyframes xmasTwinkle {
+  from { opacity: 0.35; box-shadow: none; }
+  to { opacity: 1; box-shadow: 0 0 8px 2px currentColor; }
+}
+
+/* Kerstmuts op het logo */
+.xmas-logo {
+  position: relative;
+}
+
+.xmas-hat {
+  position: absolute;
+  top: -15px;
+  right: -12px;
+  width: 30px;
+  height: 25px;
+  transform: rotate(18deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+}
+
+/* Aankondiging op de startpagina */
+.xmas-card {
+  border-radius: 1rem;
+  padding: 2px;
+  background: linear-gradient(120deg, #dc2626, #16a34a, #fbbf24, #dc2626);
+  background-size: 300% 300%;
+  animation: xmasBorder 8s ease infinite;
+}
+
+.xmas-card-inner {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border-radius: calc(1rem - 2px);
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(220, 38, 38, 0.18), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(22, 163, 74, 0.18), transparent 55%),
+    #0f172a;
+}
+
+.xmas-card-emoji {
+  font-size: 2.75rem;
+  line-height: 1;
+  flex: none;
+  animation: xmasSway 3s ease-in-out infinite alternate;
+}
+
+.xmas-card-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.375rem;
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.xmas-card-title {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.xmas-card-text {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 0.35rem;
+}
+
+@keyframes xmasBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes xmasSway {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+/* Korte strook op de andere pagina's */
+.xmas-strip {
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.2), rgba(22, 163, 74, 0.2));
+  border-bottom: 1px solid rgba(248, 113, 113, 0.25);
+  text-align: center;
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fecaca;
+}
+
+.xmas-strip a:hover {
+  color: #fff;
+}
+
+/* Sneeuw */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.xmas-snow span {
+  position: absolute;
+  top: -24px;
+  color: #f8fafc;
+  animation-name: xmasFall, xmasDrift;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+@keyframes xmasFall {
+  to { transform: translateY(calc(100vh + 48px)); }
+}
+
+@keyframes xmasDrift {
+  from { margin-left: -14px; }
+  to { margin-left: 14px; }
+}
+
+/* Gouden titel wordt even feestelijk rood-goud */
+.theme-christmas #header-title {
+  background-image: linear-gradient(90deg, #f87171, #fbbf24, #4ade80);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-lights span,
+  .xmas-card,
+  .xmas-card-emoji {
+    animation: none;
+  }
+}
