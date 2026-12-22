@@ -598,32 +598,6 @@
     "note": null
   },
   {
-    "name": "De Gilde",
-    "nextVisit": false,
-    "rated": false,
-    "location": "Waregem",
-    "lat": 50.87441,
-    "lng": 3.34573,
-    "visitDate": null,
-    "seating": null,
-    "pricePils": null,
-    "pricePicon": null,
-    "note": null
-  },
-  {
-    "name": "Den Dries",
-    "nextVisit": false,
-    "rated": false,
-    "location": "Waregem",
-    "lat": null,
-    "lng": null,
-    "visitDate": null,
-    "seating": null,
-    "pricePils": null,
-    "pricePicon": null,
-    "note": null
-  },
-  {
     "name": "Neerhof",
     "nextVisit": false,
     "rated": false,
