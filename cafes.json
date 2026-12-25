@@ -1,16 +1,29 @@
 [
   {
     "name": "Hermanos",
-    "nextVisit": true,
-    "rated": false,
+    "nextVisit": false,
+    "rated": true,
     "location": "Waregem",
     "lat": 50.89243,
     "lng": 3.42668,
-    "visitDate": null,
+    "visitDate": "23/12/2026",
     "seating": null,
-    "pricePils": null,
-    "pricePicon": null,
-    "note": null
+    "pricePils": 2.80,
+    "pricePicon": 10.00,
+    "note": null,
+    "displayName": "Hermanos",
+    "mapsQuery": "Hermanos Waregem",
+    "report": "Donderdagbier op woensdag: voor één keer mocht het. Omdat het donderdag kerstavond was, schoven we ons vaste cafébezoek een dagje op. Heel wat mensen hadden de dag nadien verlof en dat was eraan te merken: Hermanos was uitgelaten en niemand leek wakker te liggen van de wekker. Gezelligheid werd dan ook de best scorende categorie van de avond, met de muziek vlak daarachter. De Picon kon de jury minder bekoren. Met 64,93% strandt Hermanos in de middenmoot, maar het bewijs is geleverd: donderdagbier smaakt ook op woensdag.",
+    "judges": [
+      { "initials": "LV", "scores": [9, 8, 9, 10, 8, 9] },
+      { "initials": "VV", "scores": [8, 7, 9, 8, 8, 7] },
+      { "initials": "LVDM", "scores": [6, 5, 8, 9, 8, 10] },
+      { "initials": "SL", "scores": [11, 8, 10, 10, 10, 9] },
+      { "initials": "LD", "scores": [8, 7, 8, 9, 7, 7] },
+      { "initials": "GB", "scores": [5, 7, 5, 7, 7, 6] },
+      { "initials": "MV", "scores": [9, 5, 7, 9, 9, 7] },
+      { "initials": "AB", "scores": [6, 6, 6, 8, 8, 7] }
+    ]
   },
   {
     "name": "'t Leeuwke",
