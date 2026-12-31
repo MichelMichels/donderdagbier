@@ -1794,6 +1794,33 @@ function getRadarText() {
 }
 
 /**
+ * Telt een geopende cafépagina apart in GoatCounter, bv. als /#detail-de-knok.
+ * Het gewone paginabezoek telt count.js zelf al.
+ */
+let lastCountedPage = "overview";
+function countDetailView(pageId) {
+  if (pageId === lastCountedPage) return;
+  lastCountedPage = pageId;
+  if (!pageId.startsWith("detail-")) return;
+
+  const name = document.querySelector(`#page-${CSS.escape(pageId)} h1`);
+  const view = {
+    path: `/#${pageId}`,
+    title: name ? name.textContent.trim() : pageId,
+  };
+  const send = () => window.goatcounter?.count?.(view);
+
+  if (window.goatcounter?.count) {
+    send();
+  } else {
+    // count.js laadt async en kan er nog niet zijn bij een rechtstreekse link
+    document
+      .querySelector("script[data-goatcounter]")
+      ?.addEventListener("load", send, { once: true });
+  }
+}
+
+/**
  * Beheert de paginatransities (SPA router)
  */
 function showPage(pageId) {
@@ -1803,6 +1830,7 @@ function showPage(pageId) {
   const targetPage = document.getElementById(`page-${pageId}`);
   if (targetPage) {
     targetPage.classList.remove("hidden");
+    countDetailView(pageId);
   }
   if (pageId === "overview" && cafeMap) {
     cafeMap.closePopup();
