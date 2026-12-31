@@ -28,7 +28,7 @@
   },
   {
     "name": "'t Leeuwke",
-    "nextVisit": false,
+    "nextVisit": true,
     "rated": false,
     "location": "Waregem",
     "lat": 50.8827,
