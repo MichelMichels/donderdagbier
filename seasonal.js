@@ -39,6 +39,7 @@ const SEASONAL_THEMES = [
     emoji: "🥂",
     hat: "party",
     effect: "confetti",
+    fireworks: true,
     start: "2026-12-31T00:00:00+01:00",
     end: "2027-01-04T00:00:00+01:00", // na zondag 03/01 is alles weer normaal
     announcement: {
@@ -46,7 +47,7 @@ const SEASONAL_THEMES = [
       switchAt: "2027-01-02T06:00:00+01:00",
       before: {
         title: "Deze week drinken we donderdagbier op vrijdag",
-        text: "Donderdag is het oudejaarsavond, dus schuift ons wekelijkse cafébezoek één dag op. Afspraak op nieuwjaar, vrijdag 1 januari, in 't\u00a0Leeuwke.",
+        text: "Donderdag is het oudejaarsavond, dus schuift ons wekelijkse cafébezoek één dag op. Op vrijdag 1 januari luiden we het nieuwe jaar in met café 't\u00a0Leeuwke.",
       },
       after: {
         title: "Gelukkig nieuwjaar en schol!",
@@ -80,6 +81,7 @@ const SEASONAL_THEMES = [
     if (!reduceMotion) {
       if (theme.effect === "confetti") addConfetti();
       else addSnow();
+      if (theme.fireworks) addFireworks();
     }
   }
 
@@ -194,6 +196,71 @@ const SEASONAL_THEMES = [
       layer.append(piece);
     }
     document.body.append(layer);
+  }
+
+  /** Af en toe een vuurpijl die openspat, op een willekeurige plek bovenaan */
+  function addFireworks() {
+    const layer = document.createElement("div");
+    layer.className = "xmas-snow newyear-fireworks";
+    layer.setAttribute("aria-hidden", "true");
+    document.body.append(layer);
+    const colors = ["#fbbf24", "#a78bfa", "#38bdf8", "#f472b6", "#fde68a"];
+
+    function spark(x, y, color) {
+      const dot = document.createElement("span");
+      dot.style.left = `${x}px`;
+      dot.style.top = `${y}px`;
+      dot.style.background = color;
+      dot.style.color = color;
+      layer.append(dot);
+      return dot;
+    }
+
+    function explode(x, y) {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const radius = Math.min(window.innerWidth * 0.28, 90 + Math.random() * 70);
+      const count = 36;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2;
+        const reach = radius * (i % 2 ? 1 : 0.6) * (0.9 + Math.random() * 0.2);
+        const dx = Math.cos(angle) * reach;
+        const dy = Math.sin(angle) * reach;
+        const dot = spark(x, y, i % 2 ? color : "#fef3c7");
+        dot.animate(
+          [
+            { transform: "translate(0, 0) scale(1)", opacity: 1, easing: "cubic-bezier(0.1, 0.8, 0.3, 1)" },
+            { transform: `translate(${dx}px, ${dy}px) scale(1)`, opacity: 1, offset: 0.55, easing: "ease-in" },
+            { transform: `translate(${dx * 1.05}px, ${dy + 35}px) scale(0.3)`, opacity: 0 },
+          ],
+          { duration: 1500 + Math.random() * 400, fill: "forwards" },
+        ).onfinish = () => dot.remove();
+      }
+    }
+
+    function launch() {
+      const x = window.innerWidth * (0.15 + Math.random() * 0.7);
+      const y = window.innerHeight * (0.15 + Math.random() * 0.35);
+      const rocket = spark(x, y, "#fde68a");
+      rocket.animate(
+        [
+          { transform: `translateY(${window.innerHeight - y}px)`, opacity: 0.9 },
+          { transform: "translateY(0)", opacity: 0.9 },
+        ],
+        { duration: 900, easing: "cubic-bezier(0.2, 0.7, 0.4, 1)" },
+      ).onfinish = () => {
+        rocket.remove();
+        explode(x, y);
+      };
+    }
+
+    // Om de 4 tot 9 seconden één vuurpijl, en niets als de tab niet zichtbaar is
+    function schedule(delay) {
+      setTimeout(() => {
+        if (!document.hidden) launch();
+        schedule(4000 + Math.random() * 5000);
+      }, delay);
+    }
+    schedule(1200);
   }
 
   if (document.readyState === "loading") {

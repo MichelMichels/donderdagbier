@@ -426,6 +426,14 @@ body.drunk {
   animation-direction: normal, alternate, normal;
 }
 
+.newyear-fireworks span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px currentColor;
+  animation: none;
+}
+
 @keyframes newyearSpin {
   to { rotate: 1 1 0.4 360deg; }
 }
