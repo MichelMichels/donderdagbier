@@ -445,3 +445,155 @@ body.drunk {
     animation: none;
   }
 }
+
+/* ================= HOOFDMENU OP GSM ================= */
+.mobile-menu > summary {
+  list-style: none;
+}
+
+.mobile-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu[open] .mobile-menu-closed,
+.mobile-menu:not([open]) .mobile-menu-open {
+  display: none;
+}
+
+.mobile-menu a[aria-current="page"] {
+  background: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+}
+
+/* ================= FOOTER ================= */
+.site-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-footer-text {
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .site-footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    max-width: 22rem;
+  }
+
+  .site-footer-links a {
+    justify-content: center;
+    min-height: 2.75rem;
+    font-size: 0.8125rem;
+    border-radius: 0.75rem;
+  }
+}
+
+/* ================= RAPPORTEN OP GSM ================= */
+.heat-label,
+.heat-extra-label {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  #cafe-analytics .text-\[10px\] {
+    font-size: 12px;
+  }
+
+  #cafe-analytics .text-\[11px\] {
+    font-size: 13px;
+  }
+
+  #cafe-analytics figcaption h2 {
+    font-size: 1rem;
+  }
+
+  /* Elke rij wordt een blokje: naam en totaal boven, zes categorieën eronder */
+  .heat-table,
+  .heat-table tbody,
+  .heat-table tfoot {
+    display: block;
+  }
+
+  .heat-table thead,
+  .heat-table colgroup {
+    display: none;
+  }
+
+  .heat-table tr {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: baseline;
+    padding: 0.5rem 0;
+  }
+
+  .heat-table .heat-name {
+    grid-area: 1 / 1 / 2 / 6;
+    max-width: none;
+    padding-left: 2px;
+  }
+
+  .heat-table .heat-extra {
+    grid-area: 1 / 4 / 2 / 6;
+    text-align: right;
+  }
+
+  .heat-table .heat-extra-label {
+    display: inline;
+  }
+
+  .heat-table .heat-total {
+    grid-area: 1 / 6 / 2 / 7;
+    padding-left: 0;
+    padding-right: 2px;
+  }
+
+  .heat-table .heat-cell {
+    grid-row: 2;
+  }
+
+  .heat-table .heat-cell > div {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .heat-table .heat-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* Jurytabel op een cafépagina: volledig in beeld, het percentage volstaat */
+  .judge-table .judge-total {
+    display: none;
+  }
+
+  .judge-table th,
+  .judge-table td {
+    padding: 0.75rem 0.125rem;
+    font-size: 0.8125rem;
+  }
+
+  .judge-table th {
+    font-size: 0.6875rem;
+    text-transform: none;
+  }
+
+  .judge-table tr > :first-child {
+    padding-left: 0.75rem;
+  }
+
+  .judge-table tr > :last-child {
+    padding-right: 0.75rem;
+  }
+
+  /* Halve lichtjesslinger, anders lopen de lampjes in elkaar over */
+  .xmas-lights span:nth-child(n + 33) {
+    display: none;
+  }
+}

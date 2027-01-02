@@ -56,8 +56,9 @@
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
     ></script>
-    <link rel="stylesheet" href="styles.css?v=1.22.0" />
-    <script src="seasonal.js?v=1.22.0" defer></script>
+    <link rel="stylesheet" href="styles.css?v=1.23.0" />
+    <script src="seasonal.js?v=1.23.0" defer></script>
+    <script src="menu.js?v=1.23.0" defer></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
@@ -96,10 +97,10 @@
             >
           </button>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-3">
           <a
             href="huisregels.html"
-            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:text-amber-400 hover:border-amber-500/30 transition-colors"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:text-amber-400 hover:border-amber-500/30 transition-colors"
           >
             <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i>
             Huisregels
@@ -110,8 +111,7 @@
             title="Volg ons via RSS"
           >
             <i data-lucide="rss" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Volg ons</span>
-            <span class="sr-only sm:hidden">RSS</span>
+            Volg ons
           </a>
           <a
             href="rapporten.html"
@@ -122,7 +122,7 @@
           </a>
           <span
             id="season-badge"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20"
           >
             <span
               class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"
@@ -130,6 +130,26 @@
             Huidig seizoen 2026
           </span>
         </div>
+        <!-- Hoofdmenu op gsm -->
+        <details class="mobile-menu relative md:hidden shrink-0">
+          <summary
+            class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer"
+            aria-label="Menu"
+          >
+            <span class="mobile-menu-closed"><i data-lucide="menu" class="w-5 h-5"></i></span>
+            <span class="mobile-menu-open"><i data-lucide="x" class="w-5 h-5"></i></span>
+          </summary>
+          <nav
+            aria-label="Hoofdmenu"
+            class="absolute right-0 top-full mt-3 w-56 p-2 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl z-10"
+          >
+            <a href="index.html" aria-current="page" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="beer" class="w-4 h-4"></i>Overzicht</a>
+            <a href="rapporten.html" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>Rapporten</a>
+            <a href="huisregels.html" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="scroll-text" class="w-4 h-4"></i>Huisregels</a>
+            <a href="rss.html" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="rss" class="w-4 h-4"></i>Volg ons</a>
+            <a href="faq.html" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="message-circle-question" class="w-4 h-4"></i>FAQ</a>
+          </nav>
+        </details>
       </div>
     </header>
 
@@ -147,7 +167,7 @@
           </div>
           <h1
             id="main-hero-title"
-            class="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4"
+            class="text-[clamp(1.875rem,10.5vw,2.25rem)] leading-tight md:text-5xl md:leading-none font-extrabold tracking-tight text-white mb-4"
           >
             De Waregemse Donderdagtraditie
           </h1>
@@ -280,7 +300,7 @@
               </button>
             </div>
             <!-- Search -->
-            <div class="relative w-full md:w-72">
+            <div class="relative w-full min-w-0 md:w-72">
               <i
                 data-lucide="search"
                 class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500"
@@ -289,7 +309,7 @@
                 type="text"
                 id="search-input"
                 placeholder="Zoek café..."
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl py-2 pl-9 pr-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                class="w-full bg-slate-900 border border-slate-800 rounded-xl py-2 pl-9 pr-4 text-base md:text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
             </div>
@@ -332,6 +352,20 @@
             </div>
           </div>
 
+          <!-- Sortering (opties en volgorde: SORT_OPTIONS in app.js) -->
+          <div id="cafes-sort" class="flex items-center md:justify-end gap-2 mb-4">
+            <label for="sort-select" class="text-xs font-bold text-slate-400 shrink-0">Sorteer op</label>
+            <select
+              id="sort-select"
+              class="flex-1 md:flex-none min-w-0 md:w-56 h-11 md:h-9 px-3 bg-slate-900 border border-slate-800 rounded-xl text-base md:text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+            ></select>
+            <button
+              id="sort-direction"
+              type="button"
+              class="inline-flex items-center justify-center w-11 h-11 md:w-9 md:h-9 shrink-0 bg-slate-900 border border-slate-800 rounded-xl text-slate-300 hover:text-amber-400 transition-colors disabled:opacity-40 disabled:pointer-events-none"
+            ></button>
+          </div>
+
           <!-- Cafes Grid -->
           <div
             id="cafes-grid"
@@ -352,7 +386,8 @@
       <div
         class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4"
       >
-        <div class="flex flex-wrap items-center justify-center gap-2">
+        <div class="site-footer-nav flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2">
+          <div class="flex items-center justify-center gap-2">
           <div class="p-1.5 bg-slate-900 rounded-lg text-amber-500">
             <i data-lucide="beer" class="w-4 h-4"></i>
           </div>
@@ -363,13 +398,16 @@
             class="text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 font-mono transition-colors"
             title="Bekijk changelog"
           >
-            v1.22.0
+            v1.23.0
           </a>
+          </div>
+          <div class="site-footer-links">
           <a href="rss.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Volg ons via RSS"><i data-lucide="rss" class="w-3 h-3"></i>RSS</a>
           <a href="huisregels.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Huisregels"><i data-lucide="scroll-text" class="w-3 h-3"></i>Huisregels</a>
           <a href="faq.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Veelgestelde vragen"><i data-lucide="message-circle-question" class="w-3 h-3"></i>FAQ</a>
+          </div>
         </div>
-        <p class="text-center md:text-right">
+        <p class="site-footer-text text-center md:text-right">
           &copy; 2026 donderdagbier.be. Alle rechten voorbehouden. Wij promoten
           verantwoord alcoholgebruik. Schol!
         </p>
@@ -377,7 +415,7 @@
     </footer>
 
     <!-- App JavaScript -->
-    <script src="app.js?v=1.22.0-teller" defer></script>
+    <script src="app.js?v=1.23.0" defer></script>
     <!-- Bezoekersstatistieken (GoatCounter, zonder cookies) -->
     <script
       data-goatcounter="https://donderdagbier.goatcounter.com/count"

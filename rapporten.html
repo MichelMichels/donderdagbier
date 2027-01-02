@@ -40,8 +40,9 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=1.22.0" />
-    <script src="seasonal.js?v=1.22.0" defer></script>
+    <link rel="stylesheet" href="styles.css?v=1.23.0" />
+    <script src="seasonal.js?v=1.23.0" defer></script>
+    <script src="menu.js?v=1.23.0" defer></script>
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
   <body
@@ -70,11 +71,31 @@
           </span>
         </a>
         <span
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20"
         >
           <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
           Huidig seizoen 2026
         </span>
+        <!-- Hoofdmenu op gsm -->
+        <details class="mobile-menu relative md:hidden shrink-0">
+          <summary
+            class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer"
+            aria-label="Menu"
+          >
+            <span class="mobile-menu-closed"><i data-lucide="menu" class="w-5 h-5"></i></span>
+            <span class="mobile-menu-open"><i data-lucide="x" class="w-5 h-5"></i></span>
+          </summary>
+          <nav
+            aria-label="Hoofdmenu"
+            class="absolute right-0 top-full mt-3 w-56 p-2 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl z-10"
+          >
+            <a href="index.html" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="beer" class="w-4 h-4"></i>Overzicht</a>
+            <a href="rapporten.html" aria-current="page" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>Rapporten</a>
+            <a href="huisregels.html" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="scroll-text" class="w-4 h-4"></i>Huisregels</a>
+            <a href="rss.html" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="rss" class="w-4 h-4"></i>Volg ons</a>
+            <a href="faq.html" class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition-colors"><i data-lucide="message-circle-question" class="w-4 h-4"></i>FAQ</a>
+          </nav>
+        </details>
       </div>
     </header>
 
@@ -124,7 +145,7 @@
             <figcaption class="mb-4">
               <h2 class="text-sm font-bold text-white">Verdeling pilsprijs</h2>
               <p class="text-[11px] text-slate-500 mt-1">
-                Eén stip per café; beweeg over een stip voor de naam
+                Eén stip per café; tik op een stip of beweeg erover voor de naam
               </p>
             </figcaption>
             <div id="cafe-pils-price-chart"></div>
@@ -136,7 +157,7 @@
             <figcaption class="mb-4">
               <h2 class="text-sm font-bold text-white">Verdeling piconprijs</h2>
               <p class="text-[11px] text-slate-500 mt-1">
-                Eén stip per café; beweeg over een stip voor de naam
+                Eén stip per café; tik op een stip of beweeg erover voor de naam
               </p>
             </figcaption>
             <div id="cafe-picon-price-chart"></div>
@@ -271,23 +292,27 @@
       <div
         class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4"
       >
-        <div class="flex flex-wrap items-center justify-center gap-2">
+        <div class="site-footer-nav flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2">
+          <div class="flex items-center justify-center gap-2">
           <span class="p-1.5 bg-slate-900 rounded-lg text-amber-500">
             <i data-lucide="beer" class="w-4 h-4"></i>
           </span>
           <span class="font-bold text-slate-300">donderdagbier.be</span>
+          </div>
+          <div class="site-footer-links">
           <a href="rss.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Volg ons via RSS"><i data-lucide="rss" class="w-3 h-3"></i>RSS</a>
           <a href="huisregels.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Huisregels"><i data-lucide="scroll-text" class="w-3 h-3"></i>Huisregels</a>
           <a href="faq.html" class="inline-flex items-center gap-1 text-[10px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-2 py-0.5 rounded text-slate-400 hover:text-amber-400 transition-colors" title="Veelgestelde vragen"><i data-lucide="message-circle-question" class="w-3 h-3"></i>FAQ</a>
+          </div>
         </div>
-        <p class="text-center md:text-right">
+        <p class="site-footer-text text-center md:text-right">
           &copy; 2026 donderdagbier.be. Alle rechten voorbehouden. Wij promoten
           verantwoord alcoholgebruik. Schol!
         </p>
       </div>
     </footer>
 
-    <script src="app.js?v=1.22.0-teller" defer></script>
+    <script src="app.js?v=1.23.0" defer></script>
     <!-- Bezoekersstatistieken (GoatCounter, zonder cookies) -->
     <script
       data-goatcounter="https://donderdagbier.goatcounter.com/count"

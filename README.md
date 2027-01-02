@@ -25,6 +25,7 @@ De site is statisch en draait op GitHub Pages. Alle gegevens staan in [`cafes.js
 | `rss.html` | Uitleg over de RSS-feed |
 | `changelog.html` | Alle wijzigingen per versie |
 | `app.js`, `styles.css` | De logica en de opmaak van de site |
+| `menu.js` | Het hoofdmenu op gsm |
 | `scripts/` | Scripts voor de RSS-feed en de volgende halte |
 | `.github/` | Workflows en het issueformulier |
 

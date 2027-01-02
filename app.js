@@ -1,6 +1,6 @@
 /**
  * Donderdagbier.be - Application Logic, Database, Roulette & Easter Eggs
- * Versie: v1.22.0
+ * Versie: v1.23.0
  */
 
 // De complete, actieve lijst van cafés (Groot-Waregem: Waregem en de deelgemeentes Beveren-Leie, Desselgem, Nieuwenhove en Sint-Eloois-Vijve)
@@ -180,6 +180,100 @@ function matchesSearchQuery(cafe, query) {
   return terms.every((term) => haystack.includes(term));
 }
 
+// ================= SORTERING =================
+// value: waarde om op te sorteren; null (geen prijs, score of bezoek) komt altijd achteraan.
+// descending: beginrichting. show: tekst op de kaart als die waarde er nog niet op staat.
+
+const SORT_OPTIONS = {
+  default: { label: "Standaard" },
+  date: {
+    label: "Bezoekdatum",
+    descending: true,
+    value: (cafe) => parseCafeVisitDate(cafe.visitDate)?.getTime() ?? null,
+  },
+  score: {
+    label: "Eindscore",
+    descending: true,
+    value: (cafe) => computeScoreStats(cafe)?.percent ?? null,
+  },
+  pils: { label: "Prijs pils", value: (cafe) => parseCafePrice(cafe.pricePils) },
+  picon: { label: "Prijs picon", value: (cafe) => parseCafePrice(cafe.pricePicon) },
+  value: {
+    label: "Prijs-kwaliteit (pils)",
+    descending: true,
+    value: (cafe) => {
+      const price = parseCafePrice(cafe.pricePils);
+      const stats = computeScoreStats(cafe);
+      return stats && price ? stats.percent / price : null;
+    },
+    show: (value) => `${formatNumber(value, 1)} %-punt per euro`,
+  },
+  name: { label: "Naam", value: (cafe) => normalizeSearchText(cafe.name) },
+  ...Object.fromEntries(
+    JUDGE_CATEGORIES.map((name, index) => [
+      `category-${index}`,
+      {
+        label: `Score ${name.toLowerCase()}`,
+        descending: true,
+        value: (cafe) => computeScoreStats(cafe)?.categoryAverages[index] ?? null,
+        show: (value) => `${name}: ${formatNumber(value, 1)} / ${CATEGORY_MAX}`,
+      },
+    ]),
+  ),
+};
+
+let currentSort = "default";
+let sortDescending = false;
+
+function sortCafes(cafes) {
+  const { value } = SORT_OPTIONS[currentSort];
+  if (!value) return cafes;
+  const byName = (a, b) =>
+    normalizeSearchText(a.cafe.name).localeCompare(normalizeSearchText(b.cafe.name));
+  return cafes
+    .map((cafe) => ({ cafe, key: value(cafe) }))
+    .sort((a, b) => {
+      if (a.key === null || b.key === null) {
+        return (a.key === null) - (b.key === null) || byName(a, b);
+      }
+      const order =
+        typeof a.key === "string" ? a.key.localeCompare(b.key) : a.key - b.key;
+      return (sortDescending ? -order : order) || byName(a, b);
+    })
+    .map((entry) => entry.cafe);
+}
+
+function updateSortDirectionButton() {
+  const button = document.getElementById("sort-direction");
+  const label = sortDescending ? "Aflopend" : "Oplopend";
+  button.disabled = currentSort === "default";
+  button.title = `${label} gesorteerd, klik om te wisselen`;
+  button.setAttribute("aria-label", button.title);
+  button.innerHTML = `<i data-lucide="${sortDescending ? "arrow-down-wide-narrow" : "arrow-up-narrow-wide"}" class="w-4 h-4"></i>`;
+}
+
+function initCafeSorting() {
+  const select = document.getElementById("sort-select");
+  if (!select) return;
+  select.innerHTML = Object.entries(SORT_OPTIONS)
+    .map(([key, { label }]) => `<option value="${key}">${escapeHtml(label)}</option>`)
+    .join("");
+  select.value = currentSort;
+  updateSortDirectionButton();
+
+  select.addEventListener("change", () => {
+    currentSort = select.value;
+    sortDescending = Boolean(SORT_OPTIONS[currentSort].descending);
+    updateSortDirectionButton();
+    renderCafes();
+  });
+  document.getElementById("sort-direction").addEventListener("click", () => {
+    sortDescending = !sortDescending;
+    updateSortDirectionButton();
+    renderCafes();
+  });
+}
+
 function getFilteredCafes() {
   return cafesList.filter((cafe) => {
     const matchesSearch = matchesSearchQuery(cafe, searchQuery);
@@ -217,6 +311,7 @@ function setCafeView(view) {
 
   grid.classList.toggle("hidden", view !== "list");
   mapWrapper.classList.toggle("hidden", view !== "map");
+  document.getElementById("cafes-sort")?.classList.toggle("hidden", view !== "list");
 
   document.querySelectorAll(".view-btn").forEach((btn) => {
     const active = btn.id === `btn-view-${view}`;
@@ -350,7 +445,9 @@ function renderCafes() {
 
   grid.innerHTML = "";
 
-  getFilteredCafes().forEach((cafe) => {
+  const sortOption = SORT_OPTIONS[currentSort];
+
+  sortCafes(getFilteredCafes()).forEach((cafe) => {
     const card = document.createElement("div");
 
     if (cafe.rated) {
@@ -366,6 +463,11 @@ function renderCafes() {
                             <span>${formatNumber(stats.percent, 2)}%</span>
                         </div>`
         : `<span class="text-slate-500 text-xs font-bold">Geen score</span>`;
+      const sortValue = sortOption.show ? sortOption.value(cafe) : null;
+      const sortLine =
+        sortValue === null
+          ? ""
+          : `<p class="mt-2 text-[11px] font-semibold text-amber-400">${sortOption.show(sortValue)}</p>`;
 
       card.className = nvt
         ? "bg-slate-900/40 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-rose-500/40 transition-all cursor-pointer group"
@@ -386,6 +488,7 @@ function renderCafes() {
                         <span class="text-slate-700">|</span>
                         <span class="font-semibold ${hasPrice(cafe.pricePicon) ? "text-purple-400" : "text-slate-500"}">Picon: ${hasPrice(cafe.pricePicon) ? formatEuro(cafe.pricePicon) : "Geen"}</span>
                     </div>
+                    ${sortLine}
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                     <span class="flex items-center gap-1 text-[11px]"><i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-500"></i> Bezocht: ${cafe.visitDate}</span>
@@ -593,7 +696,7 @@ function renderPriceDotPlot(container, chartId, title, observations, color) {
 
   const dotRadius = 8;
   const dotSpacing = dotRadius * 2 + 4;
-  const chartWidth = 640;
+  const chartWidth = getChartWidth();
   const padding = { top: 16, right: 24, bottom: 34, left: 24 };
   const plotHeight = Math.max(80, maxStack * dotSpacing + 8);
   const chartHeight = padding.top + plotHeight + padding.bottom;
@@ -606,11 +709,13 @@ function renderPriceDotPlot(container, chartId, title, observations, color) {
   for (let tick = axisMin; tick <= axisMax + 1e-9; tick += step) {
     ticks.push(tick);
   }
+  // Laat bedragen weg als ze op een smal scherm tegen elkaar zouden staan
+  const tickLabelEvery = Math.ceil((ticks.length * 44) / plotWidth);
   const axis = ticks
     .map(
-      (tick) => `
+      (tick, index) => `
         <line x1="${x(tick)}" y1="${padding.top}" x2="${x(tick)}" y2="${baseline}" stroke="#1e293b" />
-        <text x="${x(tick)}" y="${baseline + 22}" text-anchor="middle" fill="#64748b" font-size="13">${formatEuro(tick)}</text>
+        ${index % tickLabelEvery === 0 ? `<text x="${x(tick)}" y="${baseline + 22}" text-anchor="middle" fill="#64748b" font-size="13">${formatEuro(tick)}</text>` : ""}
       `,
     )
     .join("");
@@ -671,6 +776,41 @@ function renderPriceDotPlot(container, chartId, title, observations, color) {
 const EMPTY_SCORE_MESSAGE =
   '<p class="text-xs text-slate-500">Er zijn nog geen jurybeoordelingen beschikbaar.</p>';
 
+// Op gsm tekenen we de grafieken smaller, zodat tekst en stippen leesbaar blijven
+const narrowScreen = window.matchMedia("(max-width: 639px)");
+const getChartWidth = () => (narrowScreen.matches ? 330 : 640);
+
+// Toont onder de grafiek de naam bij de stip waarop getikt of geklikt wordt
+function showTappedDot(event) {
+  const chart = event.target.closest("#cafe-analytics svg, #cafe-analytics [data-dots]");
+  if (!chart) return;
+  let nearest = null;
+  let nearestDistance = 24;
+  chart.querySelectorAll("circle, [data-dot]").forEach((dot) => {
+    const box = dot.getBoundingClientRect();
+    const distance = Math.hypot(
+      event.clientX - (box.left + box.width / 2),
+      event.clientY - (box.top + box.height / 2),
+    );
+    if (distance < nearestDistance) {
+      nearest = dot;
+      nearestDistance = distance;
+    }
+  });
+  if (!nearest) return;
+  let label = chart.nextElementSibling;
+  if (!label || !label.matches("[data-dot-label]")) {
+    label = document.createElement("p");
+    label.dataset.dotLabel = "";
+    label.className = "text-xs font-bold text-amber-400 mt-2";
+    label.setAttribute("aria-live", "polite");
+    chart.after(label);
+  }
+  label.textContent = (
+    nearest.querySelector("title")?.textContent || nearest.getAttribute("title")
+  ).trim();
+}
+
 function parseCafeVisitDate(value) {
   const match = String(value || "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (!match) return null;
@@ -719,40 +859,43 @@ function heatLegend() {
   `;
 }
 
+// Korte namen voor de tabellen op gsm
+const JUDGE_CATEGORIES_SHORT = ["Pils", "Picon", "Bed.", "Gezel.", "Muziek", "Aanb."];
+
 function renderHeatTable(container, firstHeader, extraHeader, lastHeader, rows, footer) {
-  const cell = (value, title) => `
-    <td class="p-0.5">
-      <div class="rounded-md px-2 py-1.5 text-center font-bold text-white" style="background: ${heatColor(value, CATEGORY_MAX)}" title="${escapeHtml(title)}">${formatNumber(value, 1)}</div>
+  const cell = (value, title, shortName) => `
+    <td role="cell" class="heat-cell p-0.5">
+      <div class="rounded-md px-2 py-1.5 text-center font-bold text-white" style="background: ${heatColor(value, CATEGORY_MAX)}" title="${escapeHtml(title)}">${formatNumber(value, 1)}<span class="heat-label" aria-hidden="true">${shortName}</span></div>
     </td>
   `;
   const renderRow = (row, isFooter = false) => `
-    <tr class="${isFooter ? "border-t border-slate-700" : ""}">
-      <th scope="row" class="p-1.5 pr-3 text-left font-semibold ${isFooter ? "text-slate-400" : "text-slate-200"} whitespace-nowrap max-w-[12rem] truncate" title="${escapeHtml(row.label)}">${escapeHtml(row.label)}</th>
-      ${extraHeader ? `<td class="p-1.5 text-center text-slate-400">${escapeHtml(row.extra ?? "")}</td>` : ""}
-      ${row.values.map((value, index) => cell(value, `${row.label} · ${JUDGE_CATEGORIES[index]}: ${formatNumber(value, 2)} / ${CATEGORY_MAX}`)).join("")}
-      <td class="p-1.5 pl-3 text-right font-bold text-amber-400 whitespace-nowrap">${escapeHtml(row.summary)}</td>
+    <tr role="row" class="${isFooter ? "border-t border-slate-700" : ""}">
+      <th scope="row" role="rowheader" class="heat-name p-1.5 pr-3 text-left font-semibold ${isFooter ? "text-slate-400" : "text-slate-200"} whitespace-nowrap max-w-[12rem] truncate" title="${escapeHtml(row.label)}">${escapeHtml(row.label)}</th>
+      ${extraHeader ? `<td role="cell" class="heat-extra p-1.5 text-center text-slate-400">${escapeHtml(row.extra ?? "")}<span class="heat-extra-label"> ${Number(row.extra) === 1 ? "café" : "cafés"}</span></td>` : ""}
+      ${row.values.map((value, index) => cell(value, `${row.label} · ${JUDGE_CATEGORIES[index]}: ${formatNumber(value, 2)} / ${CATEGORY_MAX}`, JUDGE_CATEGORIES_SHORT[index])).join("")}
+      <td role="cell" class="heat-total p-1.5 pl-3 text-right font-bold text-amber-400 whitespace-nowrap">${escapeHtml(row.summary)}</td>
     </tr>
   `;
 
   container.innerHTML = `
     <div class="overflow-x-auto">
-      <table class="w-full min-w-[640px] table-fixed text-[11px] border-separate border-spacing-0">
+      <table role="table" class="heat-table w-full sm:min-w-[640px] table-fixed text-[11px] border-separate border-spacing-0">
         <colgroup>
           <col class="w-44" />
           ${extraHeader ? '<col class="w-16" />' : ""}
           ${JUDGE_CATEGORIES.map(() => "<col />").join("")}
           <col class="w-20" />
         </colgroup>
-        <thead>
-          <tr class="text-[10px] uppercase tracking-wider text-slate-500">
+        <thead role="rowgroup">
+          <tr role="row" class="text-[10px] uppercase tracking-wider text-slate-500">
             <th scope="col" class="p-1.5 text-left">${escapeHtml(firstHeader)}</th>
             ${extraHeader ? `<th scope="col" class="p-1.5 text-center">${escapeHtml(extraHeader)}</th>` : ""}
             ${JUDGE_CATEGORIES.map((name) => `<th scope="col" class="p-1.5 text-center">${escapeHtml(name)}</th>`).join("")}
             <th scope="col" class="p-1.5 pl-3 text-right">${escapeHtml(lastHeader)}</th>
           </tr>
         </thead>
-        <tbody>${rows.map((row) => renderRow(row)).join("")}</tbody>
-        ${footer ? `<tfoot>${renderRow(footer, true)}</tfoot>` : ""}
+        <tbody role="rowgroup">${rows.map((row) => renderRow(row)).join("")}</tbody>
+        ${footer ? `<tfoot role="rowgroup">${renderRow(footer, true)}</tfoot>` : ""}
       </table>
     </div>
     ${heatLegend()}
@@ -786,9 +929,9 @@ function renderValueChart(container, ratedCafes) {
   const meanPrice = points.reduce((s, p) => s + p.price, 0) / points.length;
   const meanScore = points.reduce((s, p) => s + p.percent, 0) / points.length;
 
-  const width = 640;
-  const height = 340;
-  const pad = { top: 16, right: 24, bottom: 40, left: 48 };
+  const width = getChartWidth();
+  const height = narrowScreen.matches ? 300 : 340;
+  const pad = { top: 16, right: narrowScreen.matches ? 20 : 24, bottom: 40, left: narrowScreen.matches ? 36 : 48 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
   const x = (v) => pad.left + ((v - xMin) / (xMax - xMin)) * plotW;
@@ -824,6 +967,11 @@ function renderValueChart(container, ratedCafes) {
     .map((point) => {
       const cx = x(point.price);
       const cy = y(point.percent);
+      // Op gsm enkel het nummer uit de top 3 eronder, anders bedekt de naam andere stippen
+      if (narrowScreen.matches) {
+        const rank = ranked.findIndex((entry) => entry.name === point.name) + 1;
+        return `<text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">${rank}</text>`;
+      }
       const labelRight = cx < width - 170;
       return `<text x="${labelRight ? cx + 11 : cx - 11}" y="${cy - 8}" text-anchor="${labelRight ? "start" : "end"}" fill="#e2e8f0" font-size="12" stroke="#0f172a" stroke-width="4" paint-order="stroke">${escapeHtml(point.name)}</text>`;
     })
@@ -846,7 +994,7 @@ function renderValueChart(container, ratedCafes) {
         .slice(0, 3)
         .map(
           (point, index) => `
-            <li class="flex items-center justify-between gap-3 text-[11px]">
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between sm:gap-3 text-[11px]">
               <span class="text-slate-300 truncate"><span class="text-emerald-400 font-bold mr-1">${index + 1}.</span>${escapeHtml(point.name)}</span>
               <span class="text-slate-400 shrink-0">${formatNumber(point.percent, 1)}% · ${formatEuro(point.price)} · <span class="text-emerald-400 font-bold">${formatNumber(point.value, 1)} %-punt per euro</span></span>
             </li>
@@ -879,9 +1027,9 @@ function renderScoreTimeline(container, ratedCafes) {
     visit.runningAverage = runningTotal / (index + 1);
   });
 
-  const width = 640;
-  const height = 300;
-  const pad = { top: 16, right: 24, bottom: 40, left: 48 };
+  const width = getChartWidth();
+  const height = narrowScreen.matches ? 260 : 300;
+  const pad = { top: 16, right: narrowScreen.matches ? 16 : 24, bottom: 40, left: narrowScreen.matches ? 36 : 48 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
   const [yMin, yMax] = paddedRange(visits.map((v) => v.percent), 10, 0, 100);
@@ -890,7 +1038,7 @@ function renderScoreTimeline(container, ratedCafes) {
   const y = (v) => pad.top + (1 - (v - yMin) / (yMax - yMin)) * plotH;
   const dateLabel = (date) =>
     date.toLocaleDateString("nl-BE", { day: "2-digit", month: "2-digit" });
-  const labelEvery = Math.ceil(visits.length / 12);
+  const labelEvery = Math.ceil(visits.length / (narrowScreen.matches ? 6 : 12));
 
   const yTicks = [];
   for (let t = yMin; t <= yMax + 1e-9; t += 10) yTicks.push(t);
@@ -1022,11 +1170,11 @@ function renderConsensusChart(container, ratedCafes) {
                 <span class="text-[11px] text-slate-300 truncate" title="${safeName}">${safeName}</span>
                 <span class="text-[11px] text-slate-400 shrink-0">${row.min.toFixed(0)}–${row.max.toFixed(0)}% · ±${formatNumber(row.spread, 1)}</span>
               </div>
-              <div class="relative h-3 rounded-full bg-slate-800" role="img" aria-label="${safeName}: ${row.judges.map((j) => `${escapeHtml(j.initials)} ${j.percent.toFixed(0)}%`).join(", ")}">
+              <div data-dots class="relative h-3 rounded-full bg-slate-800" role="img" aria-label="${safeName}: ${row.judges.map((j) => `${escapeHtml(j.initials)} ${j.percent.toFixed(0)}%`).join(", ")}">
                 <div class="absolute inset-y-0 rounded-full bg-amber-500/25" style="left: ${pos(row.min)}%; width: ${pos(row.max) - pos(row.min)}%"></div>
                 ${row.judges
                   .map(
-                    (judge) => `<span class="absolute top-1/2 w-2.5 h-2.5 -ml-[5px] -mt-[5px] rounded-full bg-amber-400 border border-slate-950" style="left: ${pos(judge.percent)}%" title="${escapeHtml(judge.initials)}: ${formatNumber(judge.percent, 1)}%"></span>`,
+                    (judge) => `<span data-dot class="absolute top-1/2 w-2.5 h-2.5 -ml-[5px] -mt-[5px] rounded-full bg-amber-400 border border-slate-950" style="left: ${pos(judge.percent)}%" title="${escapeHtml(judge.initials)}: ${formatNumber(judge.percent, 1)}%"></span>`,
                   )
                   .join("")}
               </div>
@@ -1290,7 +1438,7 @@ function renderCafeAnalytics() {
     <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-3 sm:p-4 min-w-0">
       <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500">${escapeHtml(label)}</p>
       <p class="text-lg sm:text-xl font-extrabold text-white mt-1 break-words" title="${escapeHtml(value)}">${escapeHtml(value)}</p>
-      <p class="text-[10px] text-slate-500 mt-1 truncate">${escapeHtml(detail)}</p>
+      <p class="text-[10px] text-slate-500 mt-1 sm:truncate">${escapeHtml(detail)}</p>
     </div>
   `;
 
@@ -1583,7 +1731,7 @@ function renderDetailScoreSections(stats, piconAvailable) {
   ).join("");
 
   const categoryHeaders = JUDGE_CATEGORIES.map(
-    (label) => `<th class="p-4 text-center">${label}</th>`,
+    (label, index) => `<th class="p-4 text-center"><span class="hidden sm:inline">${label}</span><span class="sm:hidden" aria-label="${label}">${JUDGE_CATEGORIES_SHORT[index]}</span></th>`,
   ).join("");
 
   const judgeRows = stats.judges
@@ -1592,7 +1740,7 @@ function renderDetailScoreSections(stats, piconAvailable) {
       <tr class="hover:bg-slate-900/20">
         <td class="p-4 font-bold text-white">${judge.initials}</td>
         ${judge.scores.map((score) => `<td class="p-4 text-center">${score}</td>`).join("")}
-        <td class="p-4 text-right font-semibold">${judge.total}</td>
+        <td class="judge-total p-4 text-right font-semibold">${judge.total}</td>
         <td class="p-4 text-right text-amber-500 font-semibold">${formatNumber(judge.percent, 2)}%</td>
       </tr>`,
     )
@@ -1624,13 +1772,13 @@ function renderDetailScoreSections(stats, piconAvailable) {
       </div>
 
       <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-left text-sm border-collapse">
+        <table class="judge-table w-full text-left text-sm border-collapse">
           <thead>
             <tr class="border-b border-slate-800 text-slate-400 text-xs font-bold uppercase bg-slate-950/40">
-              <th class="p-4">Persoon</th>
+              <th class="p-4"><span class="hidden sm:inline">Persoon</span><span class="sm:hidden">Wie</span></th>
               ${categoryHeaders}
-              <th class="p-4 text-right">Totaal (${stats.totalMax})</th>
-              <th class="p-4 text-right">Procent</th>
+              <th class="judge-total p-4 text-right">Totaal (${stats.totalMax})</th>
+              <th class="p-4 text-right"><span class="hidden sm:inline">Procent</span><span class="sm:hidden" aria-label="Procent">%</span></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800/60 text-slate-300">
@@ -1638,9 +1786,9 @@ function renderDetailScoreSections(stats, piconAvailable) {
           </tbody>
           <tfoot>
             <tr class="border-t border-slate-800 text-white font-bold bg-slate-950/60">
-              <td class="p-4">Gemiddelde</td>
+              <td class="p-4"><span class="hidden sm:inline">Gemiddelde</span><span class="sm:hidden">Gem.</span></td>
               ${categoryAverageCells}
-              <td class="p-4 text-right text-amber-400">${formatNumber(stats.totalPoints, 1)}</td>
+              <td class="judge-total p-4 text-right text-amber-400">${formatNumber(stats.totalPoints, 1)}</td>
               <td class="p-4 text-right text-amber-400">${formatNumber(stats.percent, 2)}%</td>
             </tr>
           </tfoot>
@@ -2060,10 +2208,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error(error);
   }
   renderCounters();
+  initCafeSorting();
   renderCafes();
   renderNextVisitBanner();
   renderLeaderboard();
   renderCafeAnalytics();
+  narrowScreen.addEventListener("change", renderCafeAnalytics);
+  document.addEventListener("click", showTappedDot);
   renderCafeDetailPages();
   lucide.createIcons();
   showPageFromHash();
