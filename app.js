@@ -1,6 +1,6 @@
 /**
  * Donderdagbier.be - Application Logic, Database, Roulette & Easter Eggs
- * Versie: v1.23.0
+ * Versie: v1.23.1
  */
 
 // De complete, actieve lijst van cafés (Groot-Waregem: Waregem en de deelgemeentes Beveren-Leie, Desselgem, Nieuwenhove en Sint-Eloois-Vijve)
@@ -2151,7 +2151,7 @@ function toggleDrunkMode() {
     if (searchInput) searchInput.placeholder = "Zoek café...";
     if (radarText) radarText.innerText = getRadarText();
     if (seasonBadge)
-      seasonBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Huidig seizoen 2026`;
+      seasonBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Huidig seizoen 2026-2027`;
     if (leaderboardTitle)
       leaderboardTitle.innerHTML = `<i data-lucide="crown" class="w-4 h-4 text-amber-500"></i> Huidige koplopers`;
 
