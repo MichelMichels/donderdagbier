@@ -41,7 +41,6 @@ body:
         - "'t Gaverhopke (Waregem)"
         - "'t Gaverke (Waregem)"
         - "'t Labierint (Waregem)"
-        - "'t Leeuwke (Waregem)"
         - "Tuin MM (zomer) (Waregem)"
     validations:
       required: true
