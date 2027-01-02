@@ -28,16 +28,29 @@
   },
   {
     "name": "'t Leeuwke",
-    "nextVisit": true,
-    "rated": false,
+    "nextVisit": false,
+    "rated": true,
     "location": "Waregem",
     "lat": 50.8827,
     "lng": 3.44022,
-    "visitDate": null,
-    "seating": null,
-    "pricePils": null,
-    "pricePicon": null,
-    "note": null
+    "visitDate": "01/01/2027",
+    "seating": "Binnen",
+    "pricePils": 2.80,
+    "pricePicon": 10.00,
+    "note": null,
+    "displayName": "'t Leeuwke",
+    "address": "Holstraat 113, 8790 Waregem",
+    "mapsQuery": "'t Leeuwke Holstraat 113 8790 Waregem",
+    "report": "Het nieuwe caféjaar begon op een vrijdag, want donderdag was het oudejaarsavond. We zaten binnen, dicht bij de kerstboom, en zetten 2027 in met een voltreffer. De Picon werd de best scorende categorie van de avond, met gezelligheid en muziek samen vlak daarachter. Met 76,79% springt 't Leeuwke meteen naar de tweede plaats. Alleen 't Stroatje zonder Ende doet voorlopig beter.",
+    "judges": [
+      { "initials": "AB", "scores": [9, 10, 7, 9, 8, 7] },
+      { "initials": "LD", "scores": [9, 10, 9, 11, 11, 9] },
+      { "initials": "LV", "scores": [9, 10, 7, 9, 8, 9] },
+      { "initials": "GB", "scores": [9, 8, 8, 10, 10, 8] },
+      { "initials": "MM", "scores": [8, 11, 9, 10, 11, 10] },
+      { "initials": "SL", "scores": [10, 11, 9, 10, 11, 11] },
+      { "initials": "CVC", "scores": [9, 9, 10, 8, 8, 8] }
+    ]
   },
   {
     "name": "'t Gaverke",
